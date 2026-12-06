@@ -33,3 +33,41 @@ Notes:
 - Storm-damage photo note: the image shows a derelict house with roof and wall
   damage; it is used as a generic illustration of storm-damaged roofing, not as
   a photo of a specific storm event.
+
+## State pages (31 states, added 6 Dec 2026)
+
+One skyline photo per state, served locally from `public/images/states/`. Each photo is a stock skyline shot for illustration only — not a PeakGuard project or customer home.
+
+| File | Photographer | Pexels page |
+|---|---|---|
+| `states/texas.jpg` — Aerial Dallas skyline, modern skyscrapers under clear blue sky | Anat Morad | https://www.pexels.com/photo/13250722/ |
+| `states/florida.jpg` — Panoramic Miami skyline | Yaseen Yaseen | https://www.pexels.com/photo/1660830/ |
+| `states/california.jpg` — Aerial Los Angeles skyline under clear blue sky | Anastasiya Badun | https://www.pexels.com/photo/17445604/ |
+| `states/new-york.jpg` — New York City skyline | Malcolm Hill | https://www.pexels.com/photo/12327112/ |
+| `states/pennsylvania.jpg` — Philadelphia modern skyline, iconic skyscrapers under clear blue sky | K | https://www.pexels.com/photo/14299738/ |
+| `states/illinois.jpg` — Chicago skyline at night | Bhargava Marripati | https://www.pexels.com/photo/2155985/ |
+| `states/ohio.jpg` — Columbus skyline | Chris F | https://www.pexels.com/photo/8331320/ |
+| `states/georgia.jpg` — Atlanta skyline | K | https://www.pexels.com/photo/33133738/ |
+| `states/north-carolina.jpg` — Charlotte modern skyline and highways on a sunny summer day | andres Nino | https://www.pexels.com/photo/18802845/ |
+| `states/michigan.jpg` — Detroit skyline | Bruno Storchi Bergmann | https://www.pexels.com/photo/39854897/ |
+| `states/new-jersey.jpg` — Dramatic aerial Jersey City skyline along the Hudson River | Matthis Volquardsen | https://www.pexels.com/photo/2130511/ |
+| `states/virginia.jpg` — Aerial Richmond skyline and James River during the day | K | https://www.pexels.com/photo/34586193/ |
+| `states/washington.jpg` — Panoramic Seattle with the Space Needle under clear blue sky | Thomas K | https://www.pexels.com/photo/15049156/ |
+| `states/arizona.jpg` — Phoenix cityscape and desert hills at sunset | Nicole Seidl | https://www.pexels.com/photo/32371656/ |
+| `states/massachusetts.jpg` — Panoramic Boston skyline with skyscrapers and waterfront, clear blue sky | Tan Nguyen | https://www.pexels.com/photo/40010149/ |
+| `states/tennessee.jpg` — Aerial Nashville skyline, clear day, blue skies, modern skyscrapers | K | https://www.pexels.com/photo/2833715/ |
+| `states/indiana.jpg` — Aerial downtown Indianapolis with iconic architecture and skyline, day | K | https://www.pexels.com/photo/9317442/ |
+| `states/maryland.jpg` — Baltimore cityscape, iconic skyscrapers under clear sky | Styves Exantus | https://www.pexels.com/photo/8436663/ |
+| `states/missouri.jpg` — Gateway Arch against bright blue sky with clouds | Jose Cruz | https://www.pexels.com/photo/20806164/ |
+| `states/wisconsin.jpg` — Milwaukee Art Museum and city skyline on a sunny day | Quang Vuong | https://www.pexels.com/photo/39498884/ |
+| `states/colorado.jpg` — Denver skyline against clear blue skies | Andrew Patrick Photo | https://www.pexels.com/photo/31408366/ |
+| `states/minnesota.jpg` — Minneapolis skyline, prominent skyscrapers against clear blue sky | Andrew Patrick Photo | https://www.pexels.com/photo/6796424/ |
+| `states/south-carolina.jpg` — Historic church tower amidst vibrant buildings, Charleston | Connor Scott McManus | https://www.pexels.com/photo/15789716/ |
+| `states/alabama.jpg` — Aerial Birmingham, Alabama urban skyline and city layout | K | https://www.pexels.com/photo/34692838/ |
+| `states/louisiana.jpg` — Downtown New Orleans skyline, skyscrapers under clear blue sky | K | https://www.pexels.com/photo/22430895/ |
+| `states/kentucky.jpg` — Louisville skyline, modern skyscrapers reflecting on river | Matt Ashworth | https://www.pexels.com/photo/19148164/ |
+| `states/oregon.jpg` — Aerial Portland skyline with rivers and bridges under clear blue sky | Brett Sayles | https://www.pexels.com/photo/8675575/ |
+| `states/oklahoma.jpg` — Oklahoma City cityscape, skyscrapers, mural, water feature, clear blue skies | An Vuong | https://www.pexels.com/photo/19728943/ |
+| `states/connecticut.jpg` — Street view downtown Hartford, modern + historic architecture, daytime | Garrison Gao | https://www.pexels.com/photo/7883961/ |
+| `states/utah.jpg` — Salt Lake City skyline and clock tower against mountains, daytime | David Guerrero | https://www.pexels.com/photo/15267083/ |
+| `states/nevada.jpg` — Vibrant Las Vegas skyline with roller coaster under clear blue sky | Yvon Douran | https://www.pexels.com/photo/9483880/ |
