@@ -36,7 +36,8 @@ src/
     services/             Hub (all 12 services) + 7 service pages
     residential-roofing/  Residential roofing page
     commercial-roofing/   Commercial roofing page
-    service-areas/        Nationwide coverage, explained honestly
+    service-areas/        Hub (31-state grid) + [state]/ dynamic state pages
+    map/                  Interactive Leaflet map, 31 state markers
     contact/              Contact + full estimate form
     get-a-free-estimate/  Full estimate form + what happens next
     thank-you/            Form confirmation page (noindex)
@@ -53,18 +54,23 @@ src/
     CtaBanner.tsx         Navy CTA banner
     EstimateForm.tsx      Lead form (full + compact variants)
     ServicePage.tsx       Reusable service page template
+    FloatingCallButton.tsx  Fixed Call Now button, every page (no client JS)
+    StateMap.tsx / LeafletMap.tsx  /map/ — Leaflet map, browser-only (ssr: false)
   config/
     site.ts               SINGLE SOURCE OF TRUTH: brand, phone, email, GA/GTM,
                           LeadSmart placeholders, service areas
   data/
     services.ts           All 12 services: copy, benefits, process, FAQs
+    states.ts             31 state pages: keyword, intro, local notes, metros,
+                          image subject, photo credit, map coords
   lib/
     seo.ts                Metadata helper + JSON-LD builders
     tracking.ts           Guarded dataLayer push, UTM + landing-page capture
 public/
   images/                 Local photos (Pexels) + IMAGE_CREDITS.md
+                          (images/states/ = one skyline per state)
   robots.txt              Allows all except /thank-you
-  sitemap.xml             All 18 public routes
+  sitemap.xml             All 50 public routes (18 + 31 states + /map/)
 ```
 
 ## Change the brand, phone, or email — one file
@@ -166,16 +172,22 @@ service) on the homepage inspection CTA.
 
 PeakGuard Roofing is a **referral service**: it connects homeowners with
 local roofing professionals. The site does **not** claim a physical office in
-any city or state, does not list fake locations, and has no city pages.
-`/service-areas` explains the model and keeps future genuine locations
-configurable in `siteConfig.serviceAreas` (add one only when a real local
+any city or state and does not list fake locations. Since 6 Dec 2026 it has
+**31 state pages** (`/service-areas/[state]/`, content in
+`src/data/states.ts`: unique keyword, human-feeling intro, 3 local climate
+notes, biggest metros, one real Pexels skyline photo each) plus an
+**interactive map** (`/map/`, Leaflet, one marker per state linking to its
+page). The remaining 19 states are added gradually; the 50-page cap the user
+set (19 pages + 31 states) is respected — the map page is the one extra.
+`/service-areas` lists all 31 states and explains the model; the states are
+also configured in `siteConfig.serviceAreas` (add one only when a real local
 partner covers it).
 
 ## SEO foundation (technical only)
 
 - Unique title + meta description + canonical per page; Open Graph + Twitter
-  cards; `robots.txt`; `sitemap.xml` (18 routes; `/thank-you` excluded and
-  `noindex`).
+  cards; `robots.txt`; `sitemap.xml` (50 routes: 18 original + 31 states +
+  `/map/`; `/thank-you` excluded and `noindex`).
 - JSON-LD: Organization schema site-wide (name, URL, phone, email — **no
   fake address or ratings**); BreadcrumbList + FAQPage on service pages;
   FAQPage on `/faq`.
@@ -188,7 +200,10 @@ All photos are free Pexels-licence images, downloaded and served locally from
 `public/images/`. Full photographer + source credits:
 `public/images/IMAGE_CREDITS.md`. Captions are generic descriptions — no photo
 is presented as a PeakGuard project or customer home. No AI-generated photos
-of people.
+of people. State-page heroes live in `public/images/states/` (one skyline per
+state, 1600px wide, all landscape, photographer credited on the page and in
+the credits file). Note: the Hartford photo is a street-level downtown view —
+the best landscape daytime option Pexels had for that city.
 
 ## Logo & hero (6 Dec 2026 — user's own logo + video hero)
 
@@ -208,6 +223,19 @@ of people.
   Done Right." — hero text is minimal on purpose: H1 + 2 CTAs + the
   4-word trust line "Free Estimate · No Obligation". No badge pill, no
   paragraph. Other sections untouched.
+
+## Floating Call Now button (6 Dec 2026)
+
+- `src/components/FloatingCallButton.tsx`, rendered in `src/app/layout.tsx`
+  after `<Footer />`, so it shows on EVERY page.
+- Plain anchor — no client JS. `href` comes from `activePhoneHref()` in
+  `src/config/site.ts`, so a future LeadSmart tracking number is picked up
+  automatically. `aria-label="Call PeakGuard Roofing now"`.
+- Fixed bottom-right (`bottom-4 right-4`, `bottom-5 right-5` from `sm` up),
+  `z-50`, rounded-full, gradient orange `#F47B20` → amber `#FF9A3D`, white
+  bold "Call Now" text + phone SVG icon, large shadow, subtle `animate-ping`
+  pulse ring behind it, hover scale-up. Compact so it never covers page
+  content badly.
 
 ## Deploy (Vercel — DONE 6 Dec 2026)
 
@@ -258,7 +286,10 @@ GA4/GTM/LeadSmart IDs are added.
       https://roofing-website-sooty.vercel.app. Project name on Vercel is
       `roofing-website` (directory default); rename to `peakguard-roofing`
       in the dashboard if the URL should say PeakGuard.
-- [ ] **Add genuine service locations** to `siteConfig.serviceAreas` only
-      when a real local partner covers them (never invent locations).
+- [x] **State pages (31) + service-area map live** (6 Dec 2026) —
+      `/service-areas/[state]/` + `/map/`; remaining 19 states added
+      gradually. `siteConfig.serviceAreas` now lists the 31 states.
+- [x] **Floating Call Now button live on every page** (6 Dec 2026); the
+      number follows `activePhoneHref()` (LeadSmart number when set).
 - [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
       hub sections to full routes (one folder each — see above).
