@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { ThemeToggle, THEME_STORAGE_KEY, type Theme } from "./ThemeToggle";
 import { activePhoneDisplay, activePhoneHref, siteConfig } from "@/config/site";
 import { getRoutedServices } from "@/data/services";
 
@@ -18,10 +19,30 @@ const NAV_LINKS = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>("light");
   const pathname = usePathname();
   const phoneDisplay = activePhoneDisplay();
   const phoneHref = activePhoneHref();
   const services = getRoutedServices();
+
+  // Sync with the class the boot script in layout.tsx set before paint
+  // (saved choice, or the system preference on first visit).
+  useEffect(() => {
+    setTheme(
+      document.documentElement.classList.contains("dark") ? "dark" : "light",
+    );
+  }, []);
+
+  function toggleTheme() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Private browsing etc. — theme still applies for this visit.
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 shadow-md">
@@ -43,7 +64,9 @@ export function Header() {
       {/* Main navigation */}
       <nav className="bg-white" aria-label="Main navigation">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-          <Logo />
+          <span className="logo-plate">
+            <Logo />
+          </span>
 
           {/* Desktop nav */}
           <ul className="hidden items-center gap-6 lg:flex">
@@ -112,6 +135,7 @@ export function Header() {
           </ul>
 
           <div className="hidden items-center gap-3 lg:flex">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a
               href={phoneHref}
               className="flex items-center gap-2 rounded-full border-2 border-navy px-4 py-2 text-sm font-bold text-navy transition hover:bg-navy hover:text-white"
@@ -126,19 +150,22 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className="rounded-lg p-2 text-navy hover:bg-mist lg:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            <span aria-hidden="true" className="block text-2xl leading-none">
-              {menuOpen ? "✕" : "☰"}
-            </span>
-          </button>
+          {/* Mobile: theme toggle + menu button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <button
+              type="button"
+              className="rounded-lg p-2 text-navy hover:bg-mist"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span aria-hidden="true" className="block text-2xl leading-none">
+                {menuOpen ? "✕" : "☰"}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
