@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Service } from "@/data/services";
 import { getService } from "@/data/services";
 import { activePhoneDisplay, activePhoneHref } from "@/config/site";
@@ -67,15 +66,9 @@ export function ServicePage({ service }: { service: Service }) {
             <p className="mt-4 text-lg leading-relaxed text-slate-300">{service.tagline}</p>
             <p className="mt-4 leading-relaxed text-slate-300">{service.intro[0]}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/get-a-free-estimate"
-                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
-              >
-                Get a Free Roofing Estimate
-              </Link>
               <a
                 href={phoneHref}
-                className="rounded-full border-2 border-white px-7 py-3.5 text-center text-base font-bold text-white transition hover:bg-white hover:text-navy"
+                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
               >
                 Call Now: {phoneDisplay}
               </a>
@@ -126,12 +119,12 @@ export function ServicePage({ service }: { service: Service }) {
                 inspection and a written estimate — so you can decide with
                 facts, not pressure.
               </p>
-              <Link
-                href="/get-a-free-estimate"
+              <a
+                href={phoneHref}
                 className="mt-4 inline-block rounded-full bg-orange px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-orange-dark"
               >
-                Get a Free Estimate
-              </Link>
+                Call for a Free Estimate
+              </a>
             </article>
           </div>
         </div>
