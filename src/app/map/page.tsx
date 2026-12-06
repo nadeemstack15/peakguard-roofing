@@ -6,7 +6,7 @@ import { StateMap } from "@/components/StateMap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Roofing Service Area Map | PeakGuard Roofing",
+  title: "Roofing Service Area Map",
   description:
     "See all 31 PeakGuard Roofing service states on one map. Tap a marker to open that state's roofing page — roof replacement, repair, and storm damage help, matched locally by ZIP code.",
   path: "/map",
