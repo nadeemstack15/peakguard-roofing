@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EstimateForm } from "@/components/EstimateForm";
 import { Faq } from "@/components/Faq";
 import { ServiceCard } from "@/components/ServiceCard";
 import { activePhoneDisplay, activePhoneHref } from "@/config/site";
@@ -100,13 +101,22 @@ export default function HomePage() {
               <span className="text-3d-orange text-orange">Done Right.</span>
             </h1>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/get-a-free-estimate"
+                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+              >
+                Get a Free Roofing Estimate
+              </Link>
               <a
                 href={phoneHref}
-                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+                className="rounded-full border-2 border-white px-7 py-3.5 text-center text-base font-bold text-white transition hover:bg-white hover:text-navy"
               >
                 Call Now: {phoneDisplay}
               </a>
             </div>
+            <p className="mt-6 text-sm font-medium text-slate-300">
+              Free Estimate · No Obligation
+            </p>
           </div>
         </div>
       </section>
@@ -115,6 +125,8 @@ export default function HomePage() {
       <section className="border-b border-slate-100 bg-white py-10">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
+            { title: "Free Roof Inspections", text: "A thorough look at your roof's real condition — before you spend anything." },
+            { title: "No-Obligation Estimates", text: "A clear, written estimate. Decide in your own time, with no pressure." },
             { title: "Experienced Local Roofers", text: "Your project is handled by roofing professionals who work in your area." },
             { title: "All Roof Types Covered", text: "Shingles, metal, tile, and flat systems — residential and commercial." },
           ].map((h) => (
@@ -235,12 +247,12 @@ export default function HomePage() {
                 Photos are generic illustrations of roofing work, not photos
                 of specific PeakGuard jobs.
               </p>
-              <a
-                href={phoneHref}
+              <Link
+                href="/get-a-free-estimate"
                 className="mt-6 inline-block w-fit rounded-full bg-orange px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-dark"
               >
-                Call Now: {phoneDisplay}
-              </a>
+                Start Your Project
+              </Link>
             </div>
             <div className="grid grid-cols-2 gap-1 bg-navy sm:grid-cols-3">
               {GALLERY.map((g) => (
@@ -275,7 +287,7 @@ export default function HomePage() {
           </div>
           <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "Request your free estimate", text: "Call us — it takes about two minutes." },
+              { title: "Request your free estimate", text: "Call or fill out the form — it takes about two minutes." },
               { title: "Free roof inspection", text: "A local roofer inspects your roof, measures it, and finds the real problem." },
               { title: "Written estimate", text: "You get a clear scope, materials, and price — in writing, with no pressure." },
               { title: "Work & walkthrough", text: "The work is completed, the site is cleaned, and you inspect the finished roof together." },
@@ -292,34 +304,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. ROOF INSPECTION CTA */}
+      {/* 7. ROOF INSPECTION CTA + COMPACT FORM */}
       <section className="bg-mist py-16">
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
-            Free Roof Inspection
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">
-            Not sure what your roof needs? Get it inspected — free.
-          </h2>
-          <p className="mt-4 leading-relaxed text-slate-600">
-            A free inspection tells you the truth about your roof: what is
-            fine, what needs attention, and what can wait. Call us and a
-            local roofing professional will schedule it with you.
-          </p>
-          <ul className="mx-auto mt-6 max-w-md space-y-3 text-left">
-            {["No cost, no obligation", "Written findings after the inspection", "Honest repair-vs-replace advice"].map((t) => (
-              <li key={t} className="flex items-center gap-2 font-medium text-navy">
-                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-orange text-sm font-bold text-white">✓</span>
-                {t}
-              </li>
-            ))}
-          </ul>
-          <a
-            href={phoneHref}
-            className="mt-8 inline-block rounded-full bg-orange px-8 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
-          >
-            Call Now: {phoneDisplay}
-          </a>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+              Free Roof Inspection
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+              Not sure what your roof needs? Get it inspected — free.
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-600">
+              A free inspection tells you the truth about your roof: what is
+              fine, what needs attention, and what can wait. Fill out the
+              form and a local roofing professional will contact you to
+              schedule it.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {["No cost, no obligation", "Written findings after the inspection", "Honest repair-vs-replace advice"].map((t) => (
+                <li key={t} className="flex items-center gap-2 font-medium text-navy">
+                  <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-orange text-sm font-bold text-white">✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-slate-500">
+              Prefer to talk? Call{" "}
+              <a href={phoneHref} className="font-bold text-orange hover:text-orange-dark">
+                {phoneDisplay}
+              </a>
+            </p>
+          </div>
+          <div className="rounded-2xl bg-orange p-6 shadow-xl sm:p-8">
+            <h3 className="font-display text-2xl font-extrabold text-white">
+              Free Roof Inspection Request
+            </h3>
+            <p className="mt-1 text-sm text-white/85">
+              Tell us where to reach you — we will take it from there.
+            </p>
+            <div className="mt-5 rounded-xl bg-white p-5 sm:p-6">
+              <EstimateForm variant="compact" defaultService="Roof Inspection" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -358,9 +384,15 @@ export default function HomePage() {
             real person.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href="/get-a-free-estimate"
+              className="rounded-full bg-orange px-8 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+            >
+              Get a Free Roofing Estimate
+            </Link>
             <a
               href={phoneHref}
-              className="rounded-full bg-orange px-8 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+              className="rounded-full border-2 border-white px-8 py-3.5 text-base font-bold text-white transition hover:bg-white hover:text-navy"
             >
               Call Now: {phoneDisplay}
             </a>
