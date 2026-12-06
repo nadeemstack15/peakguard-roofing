@@ -45,7 +45,7 @@ export async function generateMetadata({
   const data = findState(state);
   if (!data) {
     return pageMetadata({
-      title: "Service Areas | PeakGuard Roofing",
+      title: "Service Areas",
       description:
         "PeakGuard Roofing connects homeowners across the United States with experienced local roofing professionals.",
       path: "/service-areas",
@@ -54,7 +54,7 @@ export async function generateMetadata({
   const capKeyword = titleCaseKeyword(data.keyword);
   const description = `${capKeyword} with PeakGuard Roofing. ${firstSentence(data.intro)}`.slice(0, 160);
   return pageMetadata({
-    title: `${capKeyword} | PeakGuard Roofing`,
+    title: `${capKeyword}`,
     description,
     path: `/service-areas/${data.slug}`,
     image: `/images/states/${data.slug}.jpg`,
