@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Faq } from "@/components/Faq";
+import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -70,16 +71,18 @@ const FAQS = [
   {
     question: "Do you serve my area?",
     answer:
-      "PeakGuard Roofing is a nationwide service, and your project is handled by a roofing professional who works in your area. We do not publish a list of cities we claim to have offices in, because we do not operate local branches. The honest check is your ZIP code: request a free estimate and your request is matched with a local roofer who covers your area — see our Service Areas page for how that works.",
+      "PeakGuard Roofing is a nationwide service, and your project is handled by a roofing professional who works in your area. We do not publish a list of cities we claim to have offices in, because we do not operate local branches. The honest check is your ZIP code: call us for a free estimate and your request is matched with a local roofer who covers your area — see our Service Areas page for how that works.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Fill out the free-estimate form with your name, phone, ZIP code, and a short description of what your roof needs — it takes about two minutes — or call us. A local roofing professional will contact you to schedule the free inspection, and after that you receive your written estimate.",
+      "Call us with your name, phone, ZIP code, and a short description of what your roof needs — it takes about two minutes. A local roofing professional will contact you to schedule the free inspection, and after that you receive your written estimate.",
   },
 ];
 
 export default function FaqPage() {
+  const phoneDisplay = activePhoneDisplay();
+  const phoneHref = activePhoneHref();
   return (
     <>
       <script
@@ -120,12 +123,12 @@ export default function FaqPage() {
               Contact us
             </Link>{" "}
             or{" "}
-            <Link
-              href="/get-a-free-estimate"
+            <a
+              href={phoneHref}
               className="font-bold text-orange hover:text-orange-dark"
             >
-              request a free estimate
-            </Link>{" "}
+              call {phoneDisplay}
+            </a>{" "}
             and ask the local roofer directly at your inspection.
           </p>
         </div>
