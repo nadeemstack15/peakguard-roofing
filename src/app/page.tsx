@@ -8,6 +8,10 @@ import { SERVICES, getService } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
+  // NOTE: the "| PeakGuard Roofing" suffix is explicit here ON PURPOSE.
+  // The root layout's title template ("%s | PeakGuard Roofing") does NOT
+  // apply to the "/" route itself (only to nested routes), so a bare
+  // title here would render with NO brand suffix at all.
   title: "Reliable Roofing Solutions for Your Home | PeakGuard Roofing",
   description:
     "Roof replacement, repair, installation, inspection, and storm damage restoration from experienced local roofing professionals across the United States. Free, no-obligation estimates.",
@@ -80,6 +84,7 @@ export default function HomePage() {
             muted
             loop
             playsInline
+            preload="none"
             poster="/images/hero.jpg"
             aria-hidden="true"
             className="h-full w-full object-cover"
