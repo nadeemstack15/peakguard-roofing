@@ -5,7 +5,7 @@ import { activePhoneDisplay, activePhoneHref, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact PeakGuard Roofing",
+  title: "Contact",
   description:
     "Contact PeakGuard Roofing by phone or email, or request a free roofing estimate. Find our hours and what happens after you get in touch.",
   path: "/contact",
