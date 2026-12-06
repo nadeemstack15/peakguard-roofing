@@ -245,6 +245,8 @@ the best landscape daytime option Pexels had for that city.
 
 **Third deploy 6 Dec 2026 (evening PKT):** title-tag fix — every page now renders exactly one ` | PeakGuard Roofing` suffix (page titles are bare; the root-layout template adds the suffix; the homepage carries its suffix explicitly because the template does not apply to the `/` route itself). Verified locally on home, FAQ, Texas and map titles before deploy.
 
+**Fourth deploy 6 Dec 2026 (evening PKT):** light / dark mode toggle — header button (desktop + mobile, sun/moon icon), default Light; first visit follows the system preference, a saved choice in `localStorage` (`peakguard-theme`) always wins; inline boot script in `layout.tsx` applies the theme before first paint (no flash). Dark theme re-skins all pages via a `.dark` override layer in `globals.css` (Tailwind 4 class strategy, `@custom-variant dark`); brand orange/navy kept, header logo sits on a white plate in dark mode, Leaflet map tiles dimmed with dark popups/controls. Verified locally with screenshots (home, service, Texas, map, FAQ, estimate — desktop + mobile, both themes) before deploy.
+
 **Fourth deploy 6 Dec 2026 (evening PKT):** full SEO + AEO + GEO pass — `siteUrl` corrected to the live Vercel URL (was pointing at peakguardroofing.com, a domain we do not own); dynamic `sitemap.ts` + `robots.ts` generated from config (static files deleted); Organization JSON-LD no longer publishes the placeholder phone/email; Service JSON-LD added on all 7 service pages; state pages gained one unique paragraph each + geographically-nearest states + word-boundary meta descriptions; hero video compressed 6.6 MB → 2.3 MB with `preload="none"`; 404 page got its own metadata; 2 AEO FAQs added (replacement cost factors, hail insurance-claim process); roof-replacement description trimmed to 155 chars. Build 56 static pages. Deployment https://roofing-website-cp0sgh9d6-nadeemstack15.vercel.app, live-verified (canonicals, sitemap 50 URLs, robots, Service schema, video size, 404). Full strategy docs in `docs/seo/` (audit, keyword research, mapping, architecture, location roadmap, AEO, GEO, content calendar, backlink strategy, LeadSmart plan, GSC plan, implementation report).
 
 **How it was deployed:** Vercel CLI was logged in as nadeem-dev03, then switched with `npx vercel logout` and `npx vercel login` as nadeemstack15@gmail.com (device auth, code confirmed by the user; CLI shows the account as `nadeemstack15-5413`). Project created as `nadeemstack15/roofing-website` (directory default name — rename to `peakguard-roofing` in the dashboard if the URL should say PeakGuard). Deployed with `npx vercel --prod --yes`; Vercel build passed in 51s (22 static pages).
@@ -309,5 +311,9 @@ GA4/GTM/LeadSmart IDs are added.
       robots host corrected to the Vercel URL; Service JSON-LD; state-page
       unique paragraphs + nearest-neighbour states; hero video 6.6 → 2.3 MB;
       2 AEO FAQs; strategy docs in `docs/seo/` (12 files).
+- [x] **Light / dark mode toggle** (6 Dec 2026) — header button on
+      desktop + mobile; Light default, system preference on first visit,
+      saved choice in `localStorage`; no flash on load; every page
+      verified in both themes (desktop + mobile screenshots).
 - [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
       hub sections to full routes (one folder each — see above).
