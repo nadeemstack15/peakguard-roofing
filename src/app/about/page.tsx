@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
+import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -42,7 +42,7 @@ const VALUES = [
 const STEPS = [
   {
     title: "Request a free estimate",
-    text: "Call or fill out the estimate form. It takes about two minutes — your name, contact details, ZIP code, and a short description of what your roof needs.",
+    text: "Call us. It takes about two minutes — your name, contact details, ZIP code, and a short description of what your roof needs.",
   },
   {
     title: "Free inspection",
@@ -59,6 +59,8 @@ const STEPS = [
 ];
 
 export default function AboutPage() {
+  const phoneDisplay = activePhoneDisplay();
+  const phoneHref = activePhoneHref();
   return (
     <>
       {/* Breadcrumb strip */}
@@ -232,12 +234,12 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-10 text-center">
-            <Link
-              href="/get-a-free-estimate"
+            <a
+              href={phoneHref}
               className="font-bold text-orange hover:text-orange-dark"
             >
-              Ready to start? Get a free roofing estimate →
-            </Link>
+              Ready to start? Call {phoneDisplay} →
+            </a>
           </p>
         </div>
       </section>
