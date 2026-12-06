@@ -152,9 +152,15 @@ export default async function StatePage({
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-300">{data.intro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/get-a-free-estimate"
+                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+              >
+                Get a Free Roofing Estimate
+              </Link>
               <a
                 href={phoneHref}
-                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
+                className="rounded-full border-2 border-white px-7 py-3.5 text-center text-base font-bold text-white transition hover:bg-white hover:text-navy"
               >
                 Call Now: {phoneDisplay}
               </a>
