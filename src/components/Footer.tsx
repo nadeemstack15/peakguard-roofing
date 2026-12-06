@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
+import { LogoFooter } from "./Logo";
 import { activePhoneDisplay, activePhoneHref, siteConfig } from "@/config/site";
 import { SERVICES } from "@/data/services";
 
@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <Logo dark />
+            <LogoFooter />
             <p className="mt-4 text-sm leading-relaxed">
               {siteConfig.brandName} connects homeowners across the United
               States with experienced local roofing professionals for
