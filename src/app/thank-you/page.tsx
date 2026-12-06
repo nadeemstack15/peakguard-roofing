@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Thank You | PeakGuard Roofing",
+    title: "Thank You",
     description:
       "Thank you — your free roofing estimate request was received. A local roofing professional will contact you to schedule your free inspection.",
     path: "/thank-you",
