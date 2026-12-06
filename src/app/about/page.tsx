@@ -5,7 +5,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About PeakGuard Roofing",
+  title: "About",
   description:
     "PeakGuard Roofing is a nationwide roofing referral service connecting homeowners across the United States with experienced local roofing professionals. Learn how it works and what we do — and do not do.",
   path: "/about",
