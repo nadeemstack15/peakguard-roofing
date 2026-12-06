@@ -1,0 +1,242 @@
+# PeakGuard Roofing — Premium USA Roofing Lead Generation Website
+
+A complete, original Next.js website for **PeakGuard Roofing**, a nationwide
+roofing contractor lead-generation business (rank-and-rent model). It builds
+trust with American homeowners, generates qualified roofing leads, and is
+ready for future LeadSmart call tracking, Local SEO, AEO, and GEO work.
+
+**Live preview:** not deployed yet — the user reviews the local preview first.
+**Tech:** Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4.
+Standard build (NOT static export) so API routes can be added later for
+LeadSmart / form handling.
+
+## Quick start
+
+```bash
+cd roofing-website
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (must exit 0)
+npm start        # serve the production build
+```
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx            Root layout: fonts, Header/Footer, JSON-LD, GA/GTM (conditional)
+    page.tsx              Homepage (hero, services, Why Choose Us, gallery, process,
+                          inspection CTA + compact form, FAQs, final conversion)
+    globals.css           Tailwind v4 theme (brand colors, fonts, animations)
+    icon.svg              Favicon (original roof-peak mark)
+    not-found.tsx         404 page
+    about/                About the referral model
+    services/             Hub (all 12 services) + 7 service pages
+    residential-roofing/  Residential roofing page
+    commercial-roofing/   Commercial roofing page
+    service-areas/        Nationwide coverage, explained honestly
+    contact/              Contact + full estimate form
+    get-a-free-estimate/  Full estimate form + what happens next
+    thank-you/            Form confirmation page (noindex)
+    faq/                  Full FAQ page (FAQPage JSON-LD)
+    privacy-policy/       Privacy policy
+    terms-and-conditions/ Terms & conditions
+  components/
+    Logo.tsx              Original SVG roof-peak mark + wordmark
+    Header.tsx            Announcement bar + nav (desktop dropdown, mobile menu)
+    Footer.tsx            Footer with service/company links
+    Breadcrumbs.tsx       Accessible breadcrumb trail
+    Faq.tsx               Accessible accordion
+    ServiceCard.tsx       Service grid card
+    CtaBanner.tsx         Navy CTA banner
+    EstimateForm.tsx      Lead form (full + compact variants)
+    ServicePage.tsx       Reusable service page template
+  config/
+    site.ts               SINGLE SOURCE OF TRUTH: brand, phone, email, GA/GTM,
+                          LeadSmart placeholders, service areas
+  data/
+    services.ts           All 12 services: copy, benefits, process, FAQs
+  lib/
+    seo.ts                Metadata helper + JSON-LD builders
+    tracking.ts           Guarded dataLayer push, UTM + landing-page capture
+public/
+  images/                 Local photos (Pexels) + IMAGE_CREDITS.md
+  robots.txt              Allows all except /thank-you
+  sitemap.xml             All 18 public routes
+```
+
+## Change the brand, phone, or email — one file
+
+Edit **`src/config/site.ts`** only. Everything else reads from it:
+
+| Setting | Where | Notes |
+|---|---|---|
+| Brand name | `siteConfig.brandName` | Updates header, footer, titles, JSON-LD |
+| Phone | `phoneDisplay` / `phoneHref` | **PLACEHOLDER (800) 555-0100 — replace with a real number or a LeadSmart tracking number before launch. Never publish the placeholder.** |
+| Email | `siteConfig.email` | Placeholder `info@peakguardroofing.com` — replace with the real inbox |
+| Domain | `siteConfig.siteUrl` | Intended domain `https://www.peakguardroofing.com` (not yet registered) |
+| GA4 / GTM | `ga4MeasurementId` / `gtmId` | EMPTY = no snippet is emitted. Set a real ID to enable. |
+| LeadSmart | `siteConfig.leadSmart` | Placeholders only — see below |
+| Service areas | `siteConfig.serviceAreas` | Starts EMPTY of fake entries on purpose |
+
+## Services — how to add a route
+
+All 12 services live in **`src/data/services.ts`** with full copy (intro,
+benefits, process, FAQs, related services). 9 are routed now; 3 are hub-only:
+
+- **Routed (9):** Roof Replacement, Roof Repair, Roof Installation, Roof
+  Inspection, Storm Damage, Hail Damage, Metal Roofing, Residential,
+  Commercial.
+- **Hub-only (3):** Wind Damage Roof Repair, Asphalt Shingle Roofing,
+  Emergency Roof Repair — full rich sections on `/services` (with `#slug`
+  anchors), no standalone route yet.
+
+To promote a hub-only service to a full route, add **one folder + one file**:
+
+```
+src/app/services/wind-damage-roof-repair/page.tsx
+```
+
+```tsx
+import { ServicePage } from "@/components/ServicePage";
+import { getService } from "@/data/services";
+import { pageMetadata } from "@/lib/seo";
+
+const service = getService("wind-damage-roof-repair")!;
+
+export const metadata = pageMetadata({
+  title: "Wind Damage Roof Repair",
+  description: "…unique description…",
+  path: "/services/wind-damage-roof-repair",
+  image: service.heroImage,
+});
+
+export default function Page() {
+  return <ServicePage service={service} />;
+}
+```
+
+Then set `route: "/services/wind-damage-roof-repair"` on that service in
+`src/data/services.ts` so cards, nav, and footer link to it. (For
+Residential/Commercial the route is top-level, e.g. `/residential-roofing`.)
+
+## Lead form
+
+**Fields:** Full Name, Phone, Email, Property ZIP, Property Type, Roofing
+Service Needed, Project Description, Preferred Contact Method. Full variant on
+`/get-a-free-estimate` and `/contact`; compact variant (name, phone, ZIP,
+service) on the homepage inspection CTA.
+
+- Client-side validation with inline errors and focus management.
+- UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`,
+  `utm_content`, `gclid`, `fbclid`) are captured into hidden fields from the
+  URL, plus landing page + referrer.
+- On valid submit the form fires a guarded
+  `dataLayer.push({ event: "lead_form_submit", ... })` (no-op without GTM)
+  and redirects to `/thank-you`.
+- **Spam protection:** a honeypot field (`website`, hidden from real users)
+  is present. If it is filled, the submission is treated as spam — the
+  visitor still sees the thank-you page, but no lead event fires. No backend
+  is wired yet; submissions currently validate client-side and show the
+  thank-you page.
+
+## LeadSmart integration (when credentials exist)
+
+1. **Phone:** set the LeadSmart tracking number in `siteConfig.leadSmart.trackingNumber`
+   (or replace `phoneDisplay`/`phoneHref` directly). Every `tel:` link and
+   header/footer CTA uses the config value, so the whole site updates at once.
+2. **Form leads:** add an API route (e.g. `src/app/api/lead/route.ts`) that
+   receives the form payload (including the UTM + landing-page fields) and
+   POSTs it to the LeadSmart webhook URL in
+   `siteConfig.leadSmart.webhookUrl` with `campaignId`. Then point
+   `EstimateForm`'s submit handler at that route instead of redirecting
+   directly. No LeadSmart credentials are stored in this repo — add them as
+   environment variables when the account is provisioned.
+3. **Analytics:** set `ga4MeasurementId` and/or `gtmId` in config. The
+   snippets are emitted only when the IDs are set; the form's
+   `lead_form_submit` dataLayer event then flows to GTM/GA4 as a conversion
+   event. Create the matching GTM trigger + GA4 conversion in the GA4/GTM
+   dashboards.
+4. **Call tracking:** the `tel:` links already use the single config number,
+   so swapping in a LeadSmart dynamic number is a one-line change.
+
+## Nationwide targeting — the honest model
+
+PeakGuard Roofing is a **referral service**: it connects homeowners with
+local roofing professionals. The site does **not** claim a physical office in
+any city or state, does not list fake locations, and has no city pages.
+`/service-areas` explains the model and keeps future genuine locations
+configurable in `siteConfig.serviceAreas` (add one only when a real local
+partner covers it).
+
+## SEO foundation (technical only)
+
+- Unique title + meta description + canonical per page; Open Graph + Twitter
+  cards; `robots.txt`; `sitemap.xml` (18 routes; `/thank-you` excluded and
+  `noindex`).
+- JSON-LD: Organization schema site-wide (name, URL, phone, email — **no
+  fake address or ratings**); BreadcrumbList + FAQPage on service pages;
+  FAQPage on `/faq`.
+- Semantic HTML, heading hierarchy, image alt text, internal linking,
+  breadcrumbs on inner pages, clean URLs. No mass keyword pages.
+
+## Images
+
+All photos are free Pexels-licence images, downloaded and served locally from
+`public/images/`. Full photographer + source credits:
+`public/images/IMAGE_CREDITS.md`. Captions are generic descriptions — no photo
+is presented as a PeakGuard project or customer home. No AI-generated photos
+of people.
+
+## Deploy (Vercel — when the user approves the preview)
+
+**Targets (confirmed 6 Dec 2026):**
+
+- **GitHub repo:** `github.com/nadeemstack15/peakguard-roofing` (proposed
+  name — confirm the final repo name with the user BEFORE creating it).
+  Account is **nadeemstack15**, NOT nadeem-dev03 or Nadeem-dev01.
+- **Vercel:** deploy under the **nadeemstack15** Vercel account (tied to
+  `nadeemstack15@gmail.com`), NOT nadeem-dev03's Vercel.
+
+**Login switch (do this at deploy time, not before):** the Vercel CLI on this
+machine is currently logged in as **nadeem-dev03**. Before deploying, switch
+accounts:
+
+```bash
+npx vercel logout
+npx vercel login        # sign in as nadeemstack15@gmail.com
+npx vercel whoami       # verify it shows the nadeemstack15 account
+```
+
+Then deploy:
+
+```bash
+npm run build
+npx vercel --prod   # or connect the repo in the Vercel dashboard
+```
+
+Set the production domain to the purchased domain and update
+`siteConfig.siteUrl` to match. No environment variables are required until
+GA4/GTM/LeadSmart IDs are added.
+
+## Pending items (not done — needs the user)
+
+- [ ] **Replace the placeholder phone (800) 555-0100** with a real number or
+      a LeadSmart tracking number (`src/config/site.ts`).
+- [ ] **Replace the placeholder email** `info@peakguardroofing.com` with the
+      real inbox.
+- [ ] **Buy + connect the domain** (`peakguardroofing.com` — check
+      availability first; update `siteConfig.siteUrl` after purchase).
+- [ ] **Set GA4 / GTM IDs** in config (currently empty — no snippets emitted).
+- [ ] **LeadSmart account + webhook** — wire the form backend (see above).
+- [ ] **Create the GitHub repo** `nadeemstack15/peakguard-roofing` (proposed
+      name — confirm with the user first) under the **nadeemstack15** GitHub
+      account, then push this code.
+- [ ] **Deploy to Vercel under the nadeemstack15 account** (see "Deploy"
+      above for the CLI login switch) — not done; user reviews the local
+      preview first.
+- [ ] **Add genuine service locations** to `siteConfig.serviceAreas` only
+      when a real local partner covers them (never invent locations).
+- [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
+      hub sections to full routes (one folder each — see above).
