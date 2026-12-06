@@ -7,7 +7,7 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { CtaBanner } from "./CtaBanner";
 import { Faq } from "./Faq";
 import { ServiceCard } from "./ServiceCard";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 /**
  * Reusable service page template. Every routed service page renders this
@@ -38,6 +38,11 @@ export function ServicePage({ service }: { service: Service }) {
               })),
             ),
             faqJsonLd(service.faqs),
+            serviceJsonLd({
+              name: service.name,
+              description: service.tagline,
+              route: service.route ?? "/services",
+            }),
           ]),
         }}
       />
