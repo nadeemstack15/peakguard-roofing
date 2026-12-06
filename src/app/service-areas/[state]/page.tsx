@@ -8,7 +8,7 @@ import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { ServiceCard } from "@/components/ServiceCard";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, truncateDescription } from "@/lib/seo";
 
 /**
  * One page per state (31 in the first batch). Content lives in
@@ -52,7 +52,9 @@ export async function generateMetadata({
     });
   }
   const capKeyword = titleCaseKeyword(data.keyword);
-  const description = `${capKeyword} with PeakGuard Roofing. ${firstSentence(data.intro)}`.slice(0, 160);
+  const description = truncateDescription(
+    `${capKeyword} with PeakGuard Roofing. ${firstSentence(data.intro)}`,
+  );
   return pageMetadata({
     title: `${capKeyword}`,
     description,
@@ -69,6 +71,31 @@ const KEY_SERVICES = [
   "metal-roofing",
 ];
 
+/** Great-circle distance in km between two lat/lng points (haversine). */
+function haversineKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const R = 6371;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const lat1 = (a.lat * Math.PI) / 180;
+  const lat2 = (b.lat * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** The 6 geographically nearest states by lat/lng, excluding itself. */
+function nearestStates(data: StatePageData): StatePageData[] {
+  return STATE_PAGES.filter((s) => s.slug !== data.slug)
+    .map((s) => ({ state: s, km: haversineKm(data, s) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 6)
+    .map((x) => x.state);
+}
+
 export default async function StatePage({
   params,
 }: {
@@ -83,11 +110,7 @@ export default async function StatePage({
   const keyServices = KEY_SERVICES.map((slug) => getService(slug)).filter(
     (s): s is NonNullable<ReturnType<typeof getService>> => Boolean(s),
   );
-  const idx = STATE_PAGES.findIndex((s) => s.slug === data.slug);
-  const nearby = Array.from(
-    { length: 6 },
-    (_, i) => STATE_PAGES[(idx + 1 + i) % STATE_PAGES.length]!,
-  );
+  const nearby = nearestStates(data);
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Service Areas", href: "/service-areas" },
@@ -185,6 +208,18 @@ export default async function StatePage({
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Local detail — what makes roofing in this state different */}
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="font-display text-3xl font-extrabold text-navy">
+            Roofing in {data.name}: what makes it different
+          </h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
+            {data.localDetail}
+          </p>
         </div>
       </section>
 
