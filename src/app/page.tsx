@@ -107,9 +107,6 @@ export default function HomePage() {
                 Call Now: {phoneDisplay}
               </a>
             </div>
-            <p className="mt-6 text-sm font-medium text-slate-300">
-              Free Estimate · No Obligation
-            </p>
           </div>
         </div>
       </section>
@@ -118,8 +115,6 @@ export default function HomePage() {
       <section className="border-b border-slate-100 bg-white py-10">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { title: "Free Roof Inspections", text: "A thorough look at your roof's real condition — before you spend anything." },
-            { title: "No-Obligation Estimates", text: "A clear, written estimate. Decide in your own time, with no pressure." },
             { title: "Experienced Local Roofers", text: "Your project is handled by roofing professionals who work in your area." },
             { title: "All Roof Types Covered", text: "Shingles, metal, tile, and flat systems — residential and commercial." },
           ].map((h) => (
