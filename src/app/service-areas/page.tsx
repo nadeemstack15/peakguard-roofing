@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { STATE_PAGES } from "@/data/states";
+import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,7 +15,7 @@ export const metadata = pageMetadata({
 const STEPS = [
   {
     title: "Tell us where you are",
-    text: "Fill out the free-estimate form with your ZIP code and a short description of what your roof needs — or call and do the same by phone.",
+    text: "Call us with your ZIP code and a short description of what your roof needs.",
   },
   {
     title: "We match you locally",
@@ -27,6 +28,8 @@ const STEPS = [
 ];
 
 export default function ServiceAreasPage() {
+  const phoneDisplay = activePhoneDisplay();
+  const phoneHref = activePhoneHref();
   return (
     <>
       {/* Breadcrumb strip */}
@@ -155,15 +158,15 @@ export default function ServiceAreasPage() {
           </h2>
           <p className="mt-4 leading-relaxed text-slate-700">
             The fastest way to find out whether a local roofing professional
-            covers your area is to request a free estimate. The form asks for
-            your property ZIP code — that is the piece of information that
+            covers your area is to call us for a free estimate. Have your
+            property ZIP code ready — that is the piece of information that
             decides the match.
           </p>
           <ol className="mt-6 space-y-4">
             {[
-              "Go to the free-estimate form and enter your ZIP code, property type, and the service you need.",
+              "Call us and tell us your ZIP code, property type, and the service you need.",
               "Add a short description of the problem — a leak, missing shingles, storm damage, or a roof that is simply old.",
-              "Submit the form. A local roofing professional who covers your area will contact you to schedule the free inspection.",
+              "A local roofing professional who covers your area will schedule the free inspection with you.",
               "If no local professional covers your ZIP code, you will not be left guessing — you will hear that plainly instead of being matched with someone far away.",
             ].map((t, i) => (
               <li key={t} className="flex gap-3">
@@ -175,12 +178,12 @@ export default function ServiceAreasPage() {
             ))}
           </ol>
           <p className="mt-8 text-center">
-            <Link
-              href="/get-a-free-estimate"
+            <a
+              href={phoneHref}
               className="inline-block rounded-full bg-orange px-7 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
             >
-              Check Coverage — Get a Free Estimate
-            </Link>
+              Check Coverage — Call Now
+            </a>
           </p>
           <p className="mt-4 text-center text-sm text-slate-500">
             Prefer to talk first? See the{" "}
