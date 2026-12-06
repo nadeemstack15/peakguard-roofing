@@ -67,13 +67,14 @@ export default function PrivacyPolicyPage() {
               How your information is used
             </h2>
             <p className="mt-3 leading-relaxed text-slate-700">
-              The information you provide in the estimate form is used only to
-              arrange your estimate and connect you with a local roofing
-              professional who works in your area. That means: matching your
-              request (including your ZIP code and the service you need) to a
-              local roofer, passing along the contact details and project
-              description they need to reach you and prepare for the
-              inspection, and following up about your estimate request.
+              The information you share when you contact us (by phone or
+              email) is used only to arrange your estimate and connect you
+              with a local roofing professional who works in your area. That
+              means: matching your request (including your ZIP code and the
+              service you need) to a local roofer, passing along the contact
+              details and project description they need to reach you and
+              prepare for the inspection, and following up about your estimate
+              request.
             </p>
             <p className="mt-3 leading-relaxed text-slate-700">
               We do not use your information for any other purpose, and we do
@@ -103,20 +104,13 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-3 leading-relaxed text-slate-700">
               This site may use cookies and analytics to understand how
-              visitors use the site and to measure which pages and forms are
-              working well. Google Analytics 4 and Google Tag Manager load
-              only if their IDs are configured — currently no analytics ID is
-              set, so no analytics or tracking snippet is loaded. If analytics
-              are enabled in the future, they will collect only aggregated,
+              visitors use the site and to measure which pages are working
+              well. Google Analytics 4 and Google Tag Manager load only if
+              their IDs are configured — currently no analytics ID is set, so
+              no analytics or tracking snippet is loaded. If analytics are
+              enabled in the future, they will collect only aggregated,
               non-identifying usage data, and you can block cookies through
               your browser settings.
-            </p>
-            <p className="mt-3 leading-relaxed text-slate-700">
-              The estimate form also captures standard marketing attribution
-              information from the page address (such as UTM parameters and
-              the page you arrived from) so we can understand which channels
-              bring estimate requests. This information is tied to your
-              estimate request and is not sold or shared.
             </p>
           </div>
 
@@ -141,10 +135,10 @@ export default function PrivacyPolicyPage() {
               for a correction, or ask for your information to be deleted, by
               contacting us at the email address below. You can also ask us
               not to contact you again about an estimate request. We will
-              respond to reasonable requests as promptly as we can. Providing
-              your information through the estimate form is voluntary — but
-              without a phone number or email address, a local roofer cannot
-              contact you to schedule the inspection.
+              respond to reasonable requests as promptly as we can. Sharing
+              your information is voluntary — but without a phone number or
+              email address, a local roofer cannot contact you to schedule the
+              inspection.
             </p>
           </div>
 
