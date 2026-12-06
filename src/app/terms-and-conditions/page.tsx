@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Terms & Conditions | PeakGuard Roofing",
+  title: "Terms & Conditions",
   description:
     "Terms and conditions for using the PeakGuard Roofing website: a free, non-binding referral and lead-generation service connecting homeowners with local roofing professionals.",
   path: "/terms-and-conditions",
