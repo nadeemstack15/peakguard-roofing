@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy | PeakGuard Roofing",
+  title: "Privacy Policy",
   description:
     "How PeakGuard Roofing collects, uses, and protects the information you share when you request a free roofing estimate. We do not sell your personal information.",
   path: "/privacy-policy",
