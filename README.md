@@ -241,6 +241,8 @@ the best landscape daytime option Pexels had for that city.
 
 **Live:** https://roofing-website-sooty.vercel.app (production alias; deployment URL https://roofing-website-aqum2hamg-nadeemstack15.vercel.app). **GitHub repo:** https://github.com/nadeemstack15/peakguard-roofing (73 files, commit cfaeb35f, verified live 200 on homepage, service page, estimate page and sitemap; no Vercel Authentication wall).
 
+**Second deploy 6 Dec 2026 (evening PKT):** state pages (31) + `/map/` + floating Call Now button — build 56 static pages, production https://roofing-website-sooty.vercel.app (deployment https://roofing-website-cpl1lw7ik-nadeemstack15.vercel.app), live-verified 200 on homepage, 4 state pages, `/map/`, sitemap (50 URLs) and a state image; unknown state slug correctly 404s.
+
 **How it was deployed:** Vercel CLI was logged in as nadeem-dev03, then switched with `npx vercel logout` and `npx vercel login` as nadeemstack15@gmail.com (device auth, code confirmed by the user; CLI shows the account as `nadeemstack15-5413`). Project created as `nadeemstack15/roofing-website` (directory default name — rename to `peakguard-roofing` in the dashboard if the URL should say PeakGuard). Deployed with `npx vercel --prod --yes`; Vercel build passed in 51s (22 static pages).
 
 **Targets (confirmed 6 Dec 2026):**
