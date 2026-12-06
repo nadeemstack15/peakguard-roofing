@@ -70,12 +70,45 @@ export const siteConfig = {
 
   /**
    * Service areas — the nationwide coverage model.
-   * This list intentionally starts EMPTY of fake locations: PeakGuard does
-   * not claim a physical office in any city or state. Add a genuine service
-   * location here only when a real local roofing partner covers it, e.g.
-   * { state: "Texas", cities: ["Dallas", "Fort Worth"] }.
+   * These 31 states have a real state page at /service-areas/[state]/ plus
+   * a marker on /map/. They are NOT offices: PeakGuard does not claim a
+   * physical office in any city or state. `cities` are the metros around
+   * which local roofing partners work; exact coverage is always confirmed
+   * by ZIP code. The remaining 19 states are added gradually.
    */
-  serviceAreas: [] as { state: string; cities: string[] }[],
+  serviceAreas: [
+    { state: "Texas", cities: ["Dallas–Fort Worth", "Houston", "San Antonio", "Austin"] },
+    { state: "Florida", cities: ["Miami", "Orlando", "Tampa", "Jacksonville"] },
+    { state: "California", cities: ["Los Angeles", "San Diego", "San Francisco Bay Area", "Sacramento"] },
+    { state: "New York", cities: ["New York City", "Buffalo", "Rochester", "Albany"] },
+    { state: "Pennsylvania", cities: ["Philadelphia", "Pittsburgh", "Allentown", "Harrisburg"] },
+    { state: "Illinois", cities: ["Chicago", "Springfield", "Rockford", "Naperville"] },
+    { state: "Ohio", cities: ["Columbus", "Cleveland", "Cincinnati", "Toledo"] },
+    { state: "Georgia", cities: ["Atlanta", "Savannah", "Augusta", "Columbus"] },
+    { state: "North Carolina", cities: ["Charlotte", "Raleigh", "Greensboro", "Wilmington"] },
+    { state: "Michigan", cities: ["Detroit", "Grand Rapids", "Ann Arbor", "Lansing"] },
+    { state: "New Jersey", cities: ["Newark", "Jersey City", "Trenton", "Atlantic City"] },
+    { state: "Virginia", cities: ["Virginia Beach", "Richmond", "Norfolk", "Arlington"] },
+    { state: "Washington", cities: ["Seattle", "Spokane", "Tacoma", "Bellevue"] },
+    { state: "Arizona", cities: ["Phoenix", "Tucson", "Mesa", "Scottsdale"] },
+    { state: "Massachusetts", cities: ["Boston", "Worcester", "Springfield", "Cambridge"] },
+    { state: "Tennessee", cities: ["Nashville", "Memphis", "Knoxville", "Chattanooga"] },
+    { state: "Indiana", cities: ["Indianapolis", "Fort Wayne", "Evansville", "South Bend"] },
+    { state: "Maryland", cities: ["Baltimore", "Annapolis", "Columbia", "Frederick"] },
+    { state: "Missouri", cities: ["Kansas City", "St. Louis", "Springfield", "Columbia"] },
+    { state: "Wisconsin", cities: ["Milwaukee", "Madison", "Green Bay", "Kenosha"] },
+    { state: "Colorado", cities: ["Denver", "Colorado Springs", "Aurora", "Fort Collins"] },
+    { state: "Minnesota", cities: ["Minneapolis", "St. Paul", "Rochester", "Duluth"] },
+    { state: "South Carolina", cities: ["Charleston", "Columbia", "Greenville", "Myrtle Beach"] },
+    { state: "Alabama", cities: ["Birmingham", "Huntsville", "Montgomery", "Mobile"] },
+    { state: "Louisiana", cities: ["New Orleans", "Baton Rouge", "Shreveport", "Lafayette"] },
+    { state: "Kentucky", cities: ["Louisville", "Lexington", "Bowling Green", "Owensboro"] },
+    { state: "Oregon", cities: ["Portland", "Salem", "Eugene", "Bend"] },
+    { state: "Oklahoma", cities: ["Oklahoma City", "Tulsa", "Norman", "Broken Arrow"] },
+    { state: "Connecticut", cities: ["Bridgeport", "Hartford", "New Haven", "Stamford"] },
+    { state: "Utah", cities: ["Salt Lake City", "Provo", "Ogden", "St. George"] },
+    { state: "Nevada", cities: ["Las Vegas", "Reno", "Henderson", "Sparks"] },
+  ] as { state: string; cities: string[] }[],
 } as const;
 
 export type SiteConfig = typeof siteConfig;
