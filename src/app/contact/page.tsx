@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
+import { EstimateForm } from "@/components/EstimateForm";
 import { activePhoneDisplay, activePhoneHref, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,15 +53,15 @@ export default function ContactPage() {
             Contact PeakGuard Roofing
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
-            Questions about your roof, or ready for a free inspection? Call or
-            email — whichever suits you best.
+            Questions about your roof, or ready for a free inspection? Call,
+            email, or use the form below — whichever suits you best.
           </p>
         </div>
       </section>
 
-      {/* Contact details */}
+      {/* Contact details + form */}
       <section className="bg-mist py-14 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
             <h2 className="font-display text-2xl font-extrabold text-navy">
               Reach us directly
@@ -125,6 +126,19 @@ export default function ContactPage() {
                 </li>
               ))}
             </ol>
+          </div>
+
+          <div className="h-fit rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="font-display text-2xl font-extrabold text-navy">
+              Request a free estimate
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Fill out the form and a local roofing professional will contact
+              you to schedule your free inspection.
+            </p>
+            <div className="mt-6">
+              <EstimateForm variant="full" />
+            </div>
           </div>
         </div>
       </section>
