@@ -243,6 +243,8 @@ the best landscape daytime option Pexels had for that city.
 
 **Second deploy 6 Dec 2026 (evening PKT):** state pages (31) + `/map/` + floating Call Now button — build 56 static pages, production https://roofing-website-sooty.vercel.app (deployment https://roofing-website-cpl1lw7ik-nadeemstack15.vercel.app), live-verified 200 on homepage, 4 state pages, `/map/`, sitemap (50 URLs) and a state image; unknown state slug correctly 404s.
 
+**Third deploy 6 Dec 2026 (evening PKT):** title-tag fix — every page now renders exactly one ` | PeakGuard Roofing` suffix (page titles are bare; the root-layout template adds the suffix; the homepage carries its suffix explicitly because the template does not apply to the `/` route itself). Verified locally on home, FAQ, Texas and map titles before deploy.
+
 **How it was deployed:** Vercel CLI was logged in as nadeem-dev03, then switched with `npx vercel logout` and `npx vercel login` as nadeemstack15@gmail.com (device auth, code confirmed by the user; CLI shows the account as `nadeemstack15-5413`). Project created as `nadeemstack15/roofing-website` (directory default name — rename to `peakguard-roofing` in the dashboard if the URL should say PeakGuard). Deployed with `npx vercel --prod --yes`; Vercel build passed in 51s (22 static pages).
 
 **Targets (confirmed 6 Dec 2026):**
@@ -278,8 +280,12 @@ GA4/GTM/LeadSmart IDs are added.
       a LeadSmart tracking number (`src/config/site.ts`).
 - [ ] **Replace the placeholder email** `info@peakguardroofing.com` with the
       real inbox.
-- [ ] **Buy + connect the domain** (`peakguardroofing.com` — check
-      availability first; update `siteConfig.siteUrl` after purchase).
+- [ ] **Buy + connect the domain** — CHECKED 6 Dec 2026: `peakguard.com`
+      is NOT available (registered since 2005, GoDaddy) and
+      `peakguardroofing.com` is also taken (no live site on either);
+      `peakguardroof.com` taken too. Available: `peakguardroofingusa.com`,
+      `getpeakguard.com`, `peakguardusa.com` (prices not checked yet).
+      After purchase, update `siteConfig.siteUrl`.
 - [ ] **Set GA4 / GTM IDs** in config (currently empty — no snippets emitted).
 - [ ] **LeadSmart account + webhook** — wire the form backend (see above).
 - [x] **GitHub repo created + code pushed** `nadeemstack15/peakguard-roofing`
@@ -293,5 +299,8 @@ GA4/GTM/LeadSmart IDs are added.
       gradually. `siteConfig.serviceAreas` now lists the 31 states.
 - [x] **Floating Call Now button live on every page** (6 Dec 2026); the
       number follows `activePhoneHref()` (LeadSmart number when set).
+- [x] **Title tags fixed** (6 Dec 2026) — one ` | PeakGuard Roofing`
+      suffix per page (was doubled on hub/utility pages); homepage suffix
+      is explicit because the layout template skips the `/` route.
 - [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
       hub sections to full routes (one folder each — see above).
