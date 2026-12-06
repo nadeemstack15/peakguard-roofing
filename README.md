@@ -245,6 +245,8 @@ the best landscape daytime option Pexels had for that city.
 
 **Third deploy 6 Dec 2026 (evening PKT):** title-tag fix — every page now renders exactly one ` | PeakGuard Roofing` suffix (page titles are bare; the root-layout template adds the suffix; the homepage carries its suffix explicitly because the template does not apply to the `/` route itself). Verified locally on home, FAQ, Texas and map titles before deploy.
 
+**Fourth deploy 6 Dec 2026 (evening PKT):** full SEO + AEO + GEO pass — `siteUrl` corrected to the live Vercel URL (was pointing at peakguardroofing.com, a domain we do not own); dynamic `sitemap.ts` + `robots.ts` generated from config (static files deleted); Organization JSON-LD no longer publishes the placeholder phone/email; Service JSON-LD added on all 7 service pages; state pages gained one unique paragraph each + geographically-nearest states + word-boundary meta descriptions; hero video compressed 6.6 MB → 2.3 MB with `preload="none"`; 404 page got its own metadata; 2 AEO FAQs added (replacement cost factors, hail insurance-claim process); roof-replacement description trimmed to 155 chars. Build 56 static pages. Deployment https://roofing-website-cp0sgh9d6-nadeemstack15.vercel.app, live-verified (canonicals, sitemap 50 URLs, robots, Service schema, video size, 404). Full strategy docs in `docs/seo/` (audit, keyword research, mapping, architecture, location roadmap, AEO, GEO, content calendar, backlink strategy, LeadSmart plan, GSC plan, implementation report).
+
 **How it was deployed:** Vercel CLI was logged in as nadeem-dev03, then switched with `npx vercel logout` and `npx vercel login` as nadeemstack15@gmail.com (device auth, code confirmed by the user; CLI shows the account as `nadeemstack15-5413`). Project created as `nadeemstack15/roofing-website` (directory default name — rename to `peakguard-roofing` in the dashboard if the URL should say PeakGuard). Deployed with `npx vercel --prod --yes`; Vercel build passed in 51s (22 static pages).
 
 **Targets (confirmed 6 Dec 2026):**
@@ -286,8 +288,9 @@ GA4/GTM/LeadSmart IDs are added.
       `peakguardroof.com` taken too. Available: `peakguardroofingusa.com`,
       `getpeakguard.com`, `peakguardusa.com` (prices not checked yet).
       After purchase, update `siteConfig.siteUrl`.
-- [ ] **Set GA4 / GTM IDs** in config (currently empty — no snippets emitted).
-- [ ] **LeadSmart account + webhook** — wire the form backend (see above).
+- [ ] **Set GA4 / GTM IDs** in config (currently empty — no snippets emitted). See `docs/seo/gsc-monitoring-plan.md` for the setup steps.
+- [ ] **Google Search Console property** — none exists yet. URL-prefix property for the Vercel URL first; Domain property after a custom domain is bought. See `docs/seo/gsc-monitoring-plan.md`.
+- [ ] **LeadSmart account + webhook** — wire the form backend (see above). Tracking architecture is code-ready (`src/lib/tracking.ts`, `src/config/site.ts` leadSmart fields); plan in `docs/seo/leadsmart-tracking-plan.md`.
 - [x] **GitHub repo created + code pushed** `nadeemstack15/peakguard-roofing`
       (6 Dec 2026, 73 files).
 - [x] **Deployed to Vercel under the nadeemstack15 account** (6 Dec 2026) —
@@ -302,5 +305,9 @@ GA4/GTM/LeadSmart IDs are added.
 - [x] **Title tags fixed** (6 Dec 2026) — one ` | PeakGuard Roofing`
       suffix per page (was doubled on hub/utility pages); homepage suffix
       is explicit because the layout template skips the `/` route.
+- [x] **Full SEO + AEO + GEO pass** (6 Dec 2026) — canonical/sitemap/
+      robots host corrected to the Vercel URL; Service JSON-LD; state-page
+      unique paragraphs + nearest-neighbour states; hero video 6.6 → 2.3 MB;
+      2 AEO FAQs; strategy docs in `docs/seo/` (12 files).
 - [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
       hub sections to full routes (one folder each — see above).
