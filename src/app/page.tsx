@@ -72,35 +72,29 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO */}
+      {/* 1. HERO — muted looping video, minimal text, 3D headline */}
       <section className="relative overflow-hidden bg-navy">
         <div className="absolute inset-0">
-          <Image
-            src="/images/hero.jpg"
-            alt="Roofers working on a residential roof against a blue sky"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/images/hero.jpg"
+            aria-hidden="true"
+            className="h-full w-full object-cover"
+          >
+            <source src="/videos/hero-roofing.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:py-32">
           <div className="max-w-2xl animate-fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full bg-orange px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-              Nationwide roofing — local professionals
-            </p>
-            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-6xl">
-              Reliable <span className="text-orange">Roofing</span> Solutions
-              for Your Home
+            <h1 className="font-hero text-5xl leading-[1.02] text-white sm:text-7xl">
+              <span className="text-3d">Your Roof.</span>{" "}
+              <span className="text-3d-orange text-orange">Done Right.</span>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-200">
-              From a small leak to a full replacement, PeakGuard Roofing
-              connects you with experienced local roofing professionals who
-              inspect your roof, explain your options plainly, and do the work
-              properly — with a free, no-obligation estimate up front.
-            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/get-a-free-estimate"
@@ -116,8 +110,7 @@ export default function HomePage() {
               </a>
             </div>
             <p className="mt-6 text-sm font-medium text-slate-300">
-              Free inspections · No-obligation estimates · Local roofing
-              professionals
+              Free Estimate · No Obligation
             </p>
           </div>
         </div>
