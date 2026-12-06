@@ -11,8 +11,10 @@
  *   placeholder on a live site or in any directory listing.
  * - `email` is the placeholder info@peakguardroofing.com. Replace it with
  *   the real inbox that will receive estimate requests.
- * - `siteUrl` is the intended domain (not yet registered). Update it when
- *   the domain is purchased and connected.
+ * - `siteUrl` is the LIVE production URL on Vercel
+ *   (https://roofing-website-sooty.vercel.app). Update it when a custom
+ *   domain is purchased and connected. It must never point at
+ *   peakguardroofing.com — that domain is registered to someone else.
  * - `ga4MeasurementId` / `gtmId` are EMPTY on purpose. The site emits no
  *   Google Analytics or Tag Manager snippet until a real ID is set here.
  * - `address` is EMPTY on purpose. Do NOT invent a business address.
@@ -24,8 +26,12 @@ export const siteConfig = {
   brandShort: "PeakGuard",
   tagline: "Reliable Roofing Solutions for Your Home",
 
-  /** Intended production domain (not yet registered — update after purchase). */
-  siteUrl: "https://www.peakguardroofing.com",
+  /** Live production URL (Vercel). Point this at the purchased custom
+   *  domain the day it is bought and connected — canonicals, OG tags,
+   *  sitemap, robots.txt and JSON-LD all follow this one value.
+   *  NOTE: peakguardroofing.com is NOT owned by us (registered to someone
+   *  else) — never point siteUrl there. */
+  siteUrl: "https://roofing-website-sooty.vercel.app",
 
   /**
    * PLACEHOLDER phone number — replace with a real number or a LeadSmart
