@@ -30,18 +30,54 @@ export function pageMetadata(opts: {
   };
 }
 
-/** JSON-LD Organization schema. No address, no ratings — nothing invented. */
+/** JSON-LD Organization schema. No address, no phone, no email, no
+ *  ratings — the phone is a placeholder and the email sits on a domain
+ *  we do not own, so neither is published as structured contact data. */
 export function organizationJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
     url: siteConfig.siteUrl,
-    telephone: siteConfig.phoneDisplay,
-    email: siteConfig.email,
     description:
       "PeakGuard Roofing connects homeowners across the United States with experienced local roofing professionals for replacement, repair, installation, inspection, and storm damage restoration.",
   };
+}
+
+/** JSON-LD Service schema for a routed service page. No invented
+ *  prices, areas, or credentials — areaServed is the whole United
+ *  States, matching the referral model stated on the site. */
+export function serviceJsonLd(service: {
+  name: string;
+  description: string;
+  route: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.description,
+    url: `${siteConfig.siteUrl}${service.route}`,
+    serviceType: service.name,
+    provider: {
+      "@type": "Organization",
+      name: siteConfig.brandName,
+      url: siteConfig.siteUrl,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "United States",
+    },
+  };
+}
+
+/** Truncate text at a word boundary so meta descriptions never end
+ *  mid-word. Returns the text unchanged when it already fits. */
+export function truncateDescription(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max)}…`;
 }
 
 /** JSON-LD BreadcrumbList for inner pages. */
