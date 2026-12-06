@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+/** 404 pages are noindex and carry their own title/description instead
+ *  of inheriting the layout default (which had no OG tags). */
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description:
+    "The page you are looking for does not exist or has moved. Head back to the PeakGuard Roofing homepage or request a free roofing estimate.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
