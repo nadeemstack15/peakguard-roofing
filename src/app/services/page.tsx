@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Faq } from "@/components/Faq";
 import { ServiceCard } from "@/components/ServiceCard";
 import { SERVICES, getService, type Service } from "@/data/services";
+import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -28,6 +28,8 @@ const HUB_ONLY_SLUGS = [
 ] as const;
 
 function HubServiceSection({ service }: { service: Service }) {
+  const phoneDisplay = activePhoneDisplay();
+  const phoneHref = activePhoneHref();
   return (
     <section id={service.slug} className="scroll-mt-24 border-t border-slate-200 bg-white py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4">
@@ -89,12 +91,12 @@ function HubServiceSection({ service }: { service: Service }) {
         </div>
 
         <div className="mt-8 text-center">
-          <Link
-            href="/get-a-free-estimate"
+          <a
+            href={phoneHref}
             className="inline-block rounded-full bg-orange px-7 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
           >
-            Get a Free Estimate for {service.shortName}
-          </Link>
+            Call Now for {service.shortName}
+          </a>
         </div>
       </div>
     </section>
