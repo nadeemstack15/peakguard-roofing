@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
-import { siteConfig } from "@/config/site";
+import { STATE_PAGES } from "@/data/states";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -27,8 +27,6 @@ const STEPS = [
 ];
 
 export default function ServiceAreasPage() {
-  const listedAreas = siteConfig.serviceAreas;
-
   return (
     <>
       {/* Breadcrumb strip */}
@@ -88,7 +86,7 @@ export default function ServiceAreasPage() {
       <section className="bg-mist py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="font-display text-3xl font-extrabold text-navy">
-            Why you will not find a list of cities here
+            How our state pages work
           </h2>
           <p className="mt-4 leading-relaxed text-slate-700">
             Many roofing websites list dozens of cities and claim a local
@@ -98,43 +96,54 @@ export default function ServiceAreasPage() {
             PeakGuard itself does not operate a branch office in your town.
           </p>
           <p className="mt-4 leading-relaxed text-slate-700">
-            Our list of service areas is intentionally empty of entries that
-            are not real. A location is added only when a genuine local
-            roofing partner covers it — never to make a search result look
-            more local than it is.
+            Each state page below describes what a roof faces in that state —
+            hail, hurricanes, snow, ice dams, heat, or humidity — and the
+            metros around which local roofing professionals work. A state
+            page is added only for states the referral network actually
+            covers; it is never a claim of an office in that state.
           </p>
-          {listedAreas.length > 0 ? (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-              <h3 className="font-display text-xl font-extrabold text-navy">
-                Areas with confirmed local partners
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {listedAreas.map((area) => (
-                  <li key={area.state} className="leading-relaxed text-slate-700">
-                    <strong className="text-navy">{area.state}:</strong> {area.cities.join(", ")}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-              <h3 className="font-display text-xl font-extrabold text-navy">
-                No city pages — by design
-              </h3>
-              <p className="mt-2 leading-relaxed text-slate-600">
-                We do not publish city or state pages claiming local coverage
-                we cannot stand behind. Coverage is confirmed for your
-                specific address when you request an estimate — that is the
-                honest check, and it takes about two minutes.
-              </p>
-            </div>
-          )}
+          <p className="mt-6 leading-relaxed text-slate-700">
+            Browse the 31 states below — or{" "}
+            <Link href="/map" className="font-bold text-orange hover:text-orange-dark">
+              see them all on the map
+            </Link>
+            . The remaining 19 states are being added gradually.
+          </p>
           <p className="mt-4 leading-relaxed text-slate-700">
             That also means we will never promise a roofer in your exact
             neighbourhood before we have checked. If no local roofing
             professional covers your area, we will tell you so rather than
             send someone from hours away and call it local.
           </p>
+        </div>
+      </section>
+
+      {/* Browse by state */}
+      <section className="bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="font-display text-3xl font-extrabold text-navy">
+            Roofing help by state
+          </h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
+            Pick your state for local roofing notes, the metros we help
+            around, and the services available there.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {STATE_PAGES.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/service-areas/${s.slug}`}
+                className="group rounded-2xl border border-slate-200 bg-mist p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <span className="text-lg font-bold text-navy group-hover:text-orange">
+                  Roofing in {s.name} →
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-slate-600">
+                  {s.cities.join(", ")}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
