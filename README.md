@@ -29,7 +29,8 @@ src/
     page.tsx              Homepage (hero, services, Why Choose Us, gallery, process,
                           inspection CTA + compact form, FAQs, final conversion)
     globals.css           Tailwind v4 theme (brand colors, fonts, animations)
-    icon.svg              Favicon (original roof-peak mark)
+    icon.png              Favicon (peak mark cropped from the user's logo)
+    apple-icon.png        Apple touch icon (same peak mark)
     not-found.tsx         404 page
     about/                About the referral model
     services/             Hub (all 12 services) + 7 service pages
@@ -43,7 +44,7 @@ src/
     privacy-policy/       Privacy policy
     terms-and-conditions/ Terms & conditions
   components/
-    Logo.tsx              Original SVG roof-peak mark + wordmark
+    Logo.tsx              User's real logo (header JPG + footer PNG + favicon)
     Header.tsx            Announcement bar + nav (desktop dropdown, mobile menu)
     Footer.tsx            Footer with service/company links
     Breadcrumbs.tsx       Accessible breadcrumb trail
@@ -188,6 +189,25 @@ All photos are free Pexels-licence images, downloaded and served locally from
 `public/images/IMAGE_CREDITS.md`. Captions are generic descriptions — no photo
 is presented as a PeakGuard project or customer home. No AI-generated photos
 of people.
+
+## Logo & hero (6 Dec 2026 — user's own logo + video hero)
+
+- **Logo is the user's own artwork** (sent by him 6 Dec 2026), NOT the
+  placeholder SVG: `public/logo-peakguard.jpg` in the white header,
+  `public/logo-peakguard-footer.png` (transparent, navy wordmark recoloured
+  white) in the navy footer, peak mark as favicon (`src/app/icon.png` 512px
+  + `src/app/apple-icon.png` 180px; the old `src/app/icon.svg` was deleted).
+- **Hero is a muted looping video**: free Pexels aerial drone footage of
+  suburban homes with shingled roofs, `public/videos/hero-roofing.mp4`
+  (20s, 1280×720, 6.6 MB, trimmed + compressed from the 42s original;
+  autoplay, muted, loop, playsInline, poster `/images/hero.jpg`). Credits:
+  `public/videos/VIDEO_CREDITS.md` (Pexels video 17170558; photographer not
+  identified from the file — no metadata).
+- **Hero headline is 3D Anton** (`--font-hero`, `.text-3d` /
+  `.text-3d-orange` in `src/app/globals.css`, hero H1 only): "Your Roof.
+  Done Right." — hero text is minimal on purpose: H1 + 2 CTAs + the
+  4-word trust line "Free Estimate · No Obligation". No badge pill, no
+  paragraph. Other sections untouched.
 
 ## Deploy (Vercel — DONE 6 Dec 2026)
 
