@@ -1,0 +1,32 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <section className="bg-mist py-24">
+      <div className="mx-auto max-w-2xl px-4 text-center">
+        <p className="font-display text-7xl font-extrabold text-orange">404</p>
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-navy">
+          This page is not on the roof
+        </h1>
+        <p className="mt-4 leading-relaxed text-slate-600">
+          The page you are looking for does not exist or has moved. Head back
+          to the homepage or request a free roofing estimate.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/"
+            className="rounded-full bg-navy px-7 py-3 text-base font-bold text-white transition hover:bg-navy-light"
+          >
+            Back to Home
+          </Link>
+          <Link
+            href="/get-a-free-estimate"
+            className="rounded-full bg-orange px-7 py-3 text-base font-bold text-white transition hover:bg-orange-dark"
+          >
+            Get a Free Estimate
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

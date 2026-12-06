@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* PeakGuard Roofing brand theme (Tailwind v4). */
+@theme {
+  --color-navy: #142b45;
+  --color-navy-dark: #0e1e32;
+  --color-navy-light: #1e3a5c;
+  --color-orange: #f47b20;
+  --color-orange-dark: #d96510;
+  --color-mist: #f5f7fa;
+  --color-ink: #202b38;
+
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-fade-in: fade-in 0.9s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #202b38;
+}
+
+::selection {
+  background: #f47b20;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
