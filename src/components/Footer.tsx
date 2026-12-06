@@ -65,7 +65,6 @@ export function Footer() {
               <li><Link href="/service-areas" className="hover:text-orange">Service Areas</Link></li>
               <li><Link href="/faq" className="hover:text-orange">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-orange">Contact</Link></li>
-              <li><Link href="/get-a-free-estimate" className="hover:text-orange">Get a Free Estimate</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-orange">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-orange">Terms &amp; Conditions</Link></li>
             </ul>
@@ -80,12 +79,12 @@ export function Footer() {
               Tell us about your roof and get a free, no-obligation estimate
               from a local roofing professional.
             </p>
-            <Link
-              href="/get-a-free-estimate"
+            <a
+              href={phoneHref}
               className="mt-4 inline-block rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-orange-dark"
             >
-              Get a Free Estimate
-            </Link>
+              Call Now: {phoneDisplay}
+            </a>
             <p className="mt-4 text-xs leading-relaxed text-slate-400">
               PeakGuard Roofing is a nationwide roofing referral service. We
               connect homeowners with local roofing professionals; we do not
