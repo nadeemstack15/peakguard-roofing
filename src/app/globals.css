@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark mode (toggled on <html> by the theme script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* PeakGuard Roofing brand theme (Tailwind v4). */
 @theme {
   --color-navy: #142b45;
@@ -84,4 +87,134 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode (class strategy — `.dark` on <html>, set before first     */
+/* paint by the inline theme script in layout.tsx, toggled by the      */
+/* header button, saved in localStorage as `peakguard-theme`).         */
+/* These unlayered rules intentionally beat Tailwind utilities so the  */
+/* whole site re-skins from one place: page surfaces, cards, borders   */
+/* and the recurring slate/ink/navy text colours. Brand orange, navy  */
+/* sections, and white-on-navy text are already dark-friendly, so      */
+/* they are left alone.                                                */
+/* ------------------------------------------------------------------ */
+
+/* Native controls (select dropdowns, scrollbars) follow the theme. */
+:root.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0b1826;
+  color: #e6edf5;
+}
+
+/* Surfaces: page body is #0b1826; white cards/sections sit one step up,
+   mist sections one step above that, so alternating sections still read. */
+.dark .bg-white {
+  background-color: #14263c;
+}
+.dark .bg-mist {
+  background-color: #1a2f47;
+}
+.dark .bg-navy {
+  background-color: #1a3049;
+}
+.dark .bg-navy-dark {
+  background-color: #0e1e32;
+}
+
+/* Text: light-ink body copy, navy headings become pale steel-blue,
+   slate greys lighten so they stay readable on the dark surfaces. */
+.dark .text-ink {
+  color: #e6edf5;
+}
+.dark .text-navy {
+  color: #a8c0d8;
+}
+.dark .text-slate-700 {
+  color: #c3d0de;
+}
+.dark .text-slate-600 {
+  color: #a9bacd;
+}
+.dark .text-slate-500 {
+  color: #8fa1b5;
+}
+.dark .text-orange-dark {
+  color: #ffa25e;
+}
+.dark .text-red-600 {
+  color: #f87171;
+}
+
+/* Borders and dividers. */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #2a4258;
+}
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2a4258;
+}
+.dark .border-navy {
+  border-color: #4a6a92;
+}
+
+/* Hover states that use light fills (nav links, dropdown items, the
+   "Call Now" button on navy banners). */
+.dark .hover\:bg-mist:hover {
+  background-color: #1a2f47;
+}
+.dark .hover\:bg-white:hover {
+  background-color: #14263c;
+}
+.dark .hover\:text-navy:hover {
+  color: #a8c0d8;
+}
+
+/* Form placeholders. */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #7d8ea3;
+}
+
+/* Header logo: the JPG lockup has a white background baked in, so in
+   dark mode it sits on a small white plate instead of a white box. */
+.dark .logo-plate {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Leaflet map: dim the (light) map tiles and re-skin popups/controls. */
+.dark .leaflet-container {
+  background: #0b1826;
+}
+.dark .leaflet-tile-pane {
+  filter: brightness(0.72) contrast(1.05) saturate(0.85);
+}
+.dark .leaflet-popup-content-wrapper {
+  background: #14263c;
+  color: #e6edf5;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+}
+.dark .leaflet-popup-tip {
+  background: #14263c;
+}
+.dark .leaflet-popup-content a {
+  color: #ffa25e;
+}
+.dark .leaflet-bar a {
+  background: #14263c;
+  color: #e6edf5;
+  border-color: #2a4258;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(11, 24, 38, 0.8);
+  color: #8fa1b5;
+}
+.dark .leaflet-control-attribution a {
+  color: #a8c0d8;
 }
