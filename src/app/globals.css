@@ -11,6 +11,7 @@
   --color-ink: #202b38;
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-hero: var(--font-hero), "Arial Black", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-up: fade-up 0.7s ease-out both;
@@ -49,6 +50,27 @@ body {
 ::selection {
   background: #f47b20;
   color: #ffffff;
+}
+
+/* 3D display type — hero headline only (Anton). Layered shadows push the
+   letters off the video background; the orange variant uses dark-orange
+   offsets so it reads on the same background. */
+.text-3d {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.3),
+    0 2px 0 #0e1e32,
+    0 3px 0 #0b1826,
+    0 4px 0 #081120,
+    0 7px 14px rgba(0, 0, 0, 0.5);
+}
+
+.text-3d-orange {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.3),
+    0 2px 0 #b34d0a,
+    0 3px 0 #8f3d08,
+    0 4px 0 #6e2f06,
+    0 7px 14px rgba(0, 0, 0, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
