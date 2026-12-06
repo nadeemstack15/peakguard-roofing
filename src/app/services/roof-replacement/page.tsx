@@ -6,7 +6,7 @@ const service = getService("roof-replacement")!;
 
 export const metadata = pageMetadata({
   title: "Roof Replacement",
-  description: "Full roof replacement by experienced local roofing professionals — tear-off, deck check, new shingles or metal, and a clean finish. Free, no-obligation estimate.",
+  description: "Roof replacement by experienced local roofing professionals — tear-off, deck check, new shingles or metal, clean finish. Free estimate.",
   path: "/services/roof-replacement",
   image: service.heroImage,
 });
