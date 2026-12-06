@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Anton, Archivo, Inter } from "next/font/google";
 import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
 import "./globals.css";
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-hero",
+  display: "swap",
+});
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -47,7 +54,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const { ga4MeasurementId, gtmId } = siteConfig;
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${inter.variable} ${anton.variable}`}>
       <head>
         <script
           type="application/ld+json"
