@@ -15,6 +15,8 @@ export type StatePageData = {
   headline: string;
   intro: string;
   localNotes: string[];
+  /** 2-3 sentence locally specific paragraph; rendered as its own section. */
+  localDetail: string;
   cities: string[];
   imageSubject: string;
   photoCredit?: string;
@@ -35,6 +37,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Heat and UV dry shingles out fast; impact-resistant shingles and metal hold up better here than basic three-tab.",
       "Gulf Coast homes need wind-rated systems and proper sealing against driving rain.",
     ],
+    localDetail:
+      "A roof in Dallas–Fort Worth lives a different life from one in Houston. Up north it's spring hail that does the damage — bruised shingles that look fine from the street and leak a season later. Down on the coast it's wind and driving rain, and in between, summer heat bakes everything. That's why the inspection matters more than the material brochure: same state, three different roofs.",
     cities: ["Dallas–Fort Worth", "Houston", "San Antonio", "Austin"],
     imageSubject: "Dallas skyline at dusk",
     photoCredit: "Anat Morad",
@@ -53,6 +57,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Humidity and salt air eat fasteners and flashing — inspections should check both, not just the shingles.",
       "Flat and low-slope roofs need proper drainage; standing water after a storm is a red flag.",
     ],
+    localDetail:
+      "Florida roofs don't get a quiet season. Salt air along the coast eats flashing and fasteners, and the humidity feeds algae on shaded slopes. Inland, it's the afternoon storms that find loose shingles. Metal and high-wind shingles aren't a luxury here — they're what holds up when a hurricane comes through, and the deck underneath matters as much as what's on top.",
     cities: ["Miami", "Orlando", "Tampa", "Jacksonville"],
     imageSubject: "Miami houses with tiled roofs",
     photoCredit: "Yaseen Yaseen",
@@ -71,6 +77,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Inland heat cooks shingles; lighter colours and good attic ventilation make a real difference.",
       "Coastal salt air corrodes flashing and fasteners faster than most owners expect.",
     ],
+    localDetail:
+      "California is really three roofing climates in one state. The inland valleys cook shingles all summer, so ventilation and lighter colours do real work. Along the coast it's salt air on the flashing. Up in the hills, embers are the worry — Class A fire-rated materials like tile and metal are the sensible choice there, and the gutters need clearing so embers have nothing to catch on.",
     cities: ["Los Angeles", "San Diego", "San Francisco Bay Area", "Sacramento"],
     imageSubject: "Los Angeles houses and hills",
     photoCredit: "Anastasiya Badun",
@@ -89,6 +97,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Flat roofs are common in the city — they need regular drain checks and seam inspections.",
       "Older homes often hide two or three layers of shingles; a replacement means stripping back to the deck.",
     ],
+    localDetail:
+      "Upstate and the city are two different jobs. Upstate, snow sits for months and ice dams form where the attic runs warm. In the city it's flat roofs and drains — a clogged drain ponds water and the seams give out. Older houses often hide layers of old shingles, so a replacement usually means stripping right back to the deck and starting clean.",
     cities: ["New York City", "Buffalo", "Rochester", "Albany"],
     imageSubject: "New York City brownstone rooftops",
     photoCredit: "Malcolm Hill",
@@ -107,6 +117,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Slate is common on older homes and can last decades — but a slipped slate is a leak waiting to happen.",
       "Humid summers grow moss and algae on shaded slopes; it looks cosmetic until it lifts shingles.",
     ],
+    localDetail:
+      "A lot of Pennsylvania houses are old enough that the roof has been replaced more than once, and slate turns up a lot on the older ones — it lasts, but a slipped slate is a leak waiting to happen. Winter snow and ice dams wear on the valleys, and summer humidity grows moss on the shaded side. The fix is usually unglamorous: good underlayment, sound flashing, and someone who actually climbs up and looks.",
     cities: ["Philadelphia", "Pittsburgh", "Allentown", "Harrisburg"],
     imageSubject: "Philadelphia row houses rooftops",
     photoCredit: "K",
@@ -125,6 +137,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Flat and low-slope roofs on city buildings need drainage checks every year.",
       "Ice dams form fast when attic insulation is thin — ventilation and insulation are part of the fix.",
     ],
+    localDetail:
+      "Chicago's flat and low-slope roofs need their drains checked every year — ponding water is the first sign of trouble, not the last. Out in the suburbs and downstate it's spring hail and wind that do the damage, and ice dams in a cold snap. Most leaks here start at the flashing, around chimneys and skylights, long before the shingles themselves give out.",
     cities: ["Chicago", "Springfield", "Rockford", "Naperville"],
     imageSubject: "Chicago skyline and rooftops",
     photoCredit: "Bhargava Marripati",
@@ -143,6 +157,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Spring storms bring hail and wind — check the roof after every big one, even if nothing leaks yet.",
       "Algae streaks are common on shaded north-facing slopes; they shorten shingle life if ignored.",
     ],
+    localDetail:
+      "Cleveland gets lake-effect snow that piles up and stays, so weight and ice dams are the winter worry. Further south it's spring storms and hail. Either way the valleys take the worst of it — that's where water concentrates, and where a small gap turns into a ceiling stain. Shaded north-facing slopes pick up algae streaks too, which look harmless and quietly shorten a shingle's life.",
     cities: ["Columbus", "Cleveland", "Cincinnati", "Toledo"],
     imageSubject: "Columbus Ohio skyline",
     photoCredit: "Chris F",
@@ -161,6 +177,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Hail is a regular spring problem around Atlanta and the north of the state.",
       "Good attic ventilation matters more here than in cooler states — trapped heat cooks shingles from below.",
     ],
+    localDetail:
+      "Atlanta summers are long and humid, and a poorly ventilated attic turns into an oven that cooks shingles from underneath. Spring hail around the north of the state bruises shingles that won't leak until months later. Shade and humidity grow algae on the roof, which holds moisture against the surface. Ventilation, in Georgia, is half the roofing job.",
     cities: ["Atlanta", "Savannah", "Augusta", "Columbus"],
     imageSubject: "Atlanta skyline",
     photoCredit: "K",
@@ -179,6 +197,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Mountain snow and ice dams wear on older roofs in the west of the state.",
       "Humidity and tree cover grow moss fast on shaded slopes.",
     ],
+    localDetail:
+      "A roof near Wilmington needs to stand up to hurricane wind and driving rain; one in the mountains needs to carry snow and shed ice. In between, Charlotte and Raleigh get hail and heavy summer rain. Tree cover is thick across the state, so moss on shaded slopes is a regular sight — it lifts shingles if it's left alone. The right roof in North Carolina depends a lot on which side of the state the house sits on.",
     cities: ["Charlotte", "Raleigh", "Greensboro", "Wilmington"],
     imageSubject: "Charlotte skyline",
     photoCredit: "andres Nino",
@@ -197,6 +217,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Snow load is real on older, low-slope roofs; sagging or creaking is a warning sign.",
       "Lake-effect snow hits the west of the state hardest.",
     ],
+    localDetail:
+      "West Michigan gets lake-effect snow that keeps piling up, and the east gets its share too. Ice dams are the classic problem — warm air leaking into the attic melts snow from below, it refreezes at the eaves, and water backs up under the shingles. The cure is insulation and ventilation, not just new shingles. On older, low-slope roofs the weight itself is worth watching: sagging or a new creak means the structure is telling you something.",
     cities: ["Detroit", "Grand Rapids", "Ann Arbor", "Lansing"],
     imageSubject: "Detroit skyline winter",
     photoCredit: "Bruno Storchi Bergmann",
@@ -215,6 +237,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Nor'easters bring heavy rain and wind that test every seam on the roof.",
       "Flat roofs are common and need clear drains — ponding water is the first sign of trouble.",
     ],
+    localDetail:
+      "Along the shore, wind and salt air wear a roof faster than the same shingles would last inland — flashing goes first. Nor'easters bring rain that falls sideways and tests every seam. In the cities, flat roofs are common and a clogged drain is all it takes to start ponding. If the house is older and the roof is past fifteen years, the inspection is worth doing before storm season, not after.",
     cities: ["Newark", "Jersey City", "Trenton", "Atlantic City"],
     imageSubject: "Jersey City skyline",
     photoCredit: "Matthis Volquardsen",
@@ -233,6 +257,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Humidity and shade grow algae streaks that age shingles early.",
       "Mountain snow and ice add weight and ice-dam risk in western Virginia.",
     ],
+    localDetail:
+      "Near Virginia Beach and Norfolk, hurricane season is the deadline — wind-rated roofing and a sealed deck are what keep a storm outside. Inland, Richmond and the middle of the state get summer thunderstorms and humidity that grows algae on shaded slopes. Out west, snow and ice add weight and ice-dam risk. The pattern is the same across the state, though: roofs here fail slowly, a slipped shingle here, loose flashing there, and the repair is small if someone catches it early.",
     cities: ["Virginia Beach", "Richmond", "Norfolk", "Arlington"],
     imageSubject: "Richmond Virginia skyline",
     photoCredit: "K",
@@ -251,6 +277,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Heavy rain finds bad flashing fast, especially around chimneys and skylights.",
       "Metal roofs shed rain and moss well and are popular here for a reason.",
     ],
+    localDetail:
+      "Western Washington gets months of rain, and moss makes the most of it — it grows thick on shaded roofs, lifts shingles, and holds moisture against the deck. Washing it off isn't enough; it needs treatment, or it comes straight back. Flashing around chimneys and skylights takes a beating in that much rain. It's no accident metal roofs are popular here — they shed rain and moss, and they don't give it anywhere to grip.",
     cities: ["Seattle", "Spokane", "Tacoma", "Bellevue"],
     imageSubject: "Seattle skyline and roofs",
     photoCredit: "Thomas K",
@@ -269,6 +297,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Monsoon winds lift loose shingles and drive rain under edges.",
       "Flat roofs need heat-resistant coatings and good drainage for monsoon downpours.",
     ],
+    localDetail:
+      "Phoenix and Tucson roofs bake all summer — shingles dry out, crack, and curl years before you'd expect. Tile is everywhere here for a reason: it handles the heat far better than asphalt, and a lighter colour helps too. Then the monsoon arrives, and wind drives rain sideways under anything loose. Flat roofs need coatings that can take the sun and drainage that can take a downpour, both at once.",
     cities: ["Phoenix", "Tucson", "Mesa", "Scottsdale"],
     imageSubject: "Phoenix skyline desert houses",
     photoCredit: "Nicole Seidl",
@@ -287,6 +317,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Coastal wind and salt air shorten shingle life on the Cape and islands.",
       "Old homes often have slate or cedar — both need a roofer who knows the material.",
     ],
+    localDetail:
+      "Boston winters mean nor'easters and snow that sits, and ice dams where the attic runs warm. Out on the Cape and the South Shore it's coastal wind and salt air that shorten a roof's life. A lot of the housing is old, and the older homes carry slate or cedar — both last a long time, but both need a roofer who actually knows the material. A roof past fifteen years here is worth a look before winter, not a repair after it.",
     cities: ["Boston", "Worcester", "Springfield", "Cambridge"],
     imageSubject: "Boston skyline rooftops",
     photoCredit: "Tan Nguyen",
@@ -305,6 +337,8 @@ export const STATE_PAGES: StatePageData[] = [
       "High wind tears at ridges and edges first; those are the spots an inspection checks.",
       "Humidity grows algae on shaded slopes, which shortens shingle life.",
     ],
+    localDetail:
+      "Spring is hail season in Tennessee, and hail damage is sneaky — shingles bruise underneath and don't leak until months later, when the warranty conversation has already gone cold. Wind tears at ridges and edges first, which is where an inspection starts. Nashville, Memphis, Knoxville, Chattanooga — the storms don't skip any of them. After a big one, documenting the damage early matters more than waiting to see if water shows up inside.",
     cities: ["Nashville", "Memphis", "Knoxville", "Chattanooga"],
     imageSubject: "Nashville skyline",
     photoCredit: "K",
@@ -323,6 +357,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Freeze-thaw cycles wear valleys and flashing faster than the field shingles.",
       "Poor attic ventilation traps summer heat and cooks shingles from underneath.",
     ],
+    localDetail:
+      "Indiana gives a roof all four seasons in full: snow in winter, hail in spring, humid heat all summer. Freeze-thaw opens small gaps every year, usually in the valleys and at the flashing, and by the time a leak shows inside, the deck may already be wet. Poor attic ventilation makes it worse — summer heat trapped under the roof cooks shingles from underneath. A check after a hailstorm is the cheapest habit here; a patch caught early stays a patch.",
     cities: ["Indianapolis", "Fort Wayne", "Evansville", "South Bend"],
     imageSubject: "Indianapolis skyline",
     photoCredit: "K",
@@ -341,6 +377,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Humidity grows moss and algae on shaded, tree-covered slopes.",
       "Western Maryland snow brings ice dams on older, poorly insulated roofs.",
     ],
+    localDetail:
+      "Around the Bay and the ocean, wind-driven rain and salt air wear a roof faster than the same roof would wear inland. In the middle of the state it's humidity and tree cover — moss and algae on shaded slopes, holding moisture against the shingles. Out west, winter brings snow and ice dams on older, poorly insulated roofs. Flashing and valleys are where most Maryland leaks start, and they're exactly what an inspection checks first.",
     cities: ["Baltimore", "Annapolis", "Columbia", "Frederick"],
     imageSubject: "Baltimore skyline harbor",
     photoCredit: "Styves Exantus",
@@ -359,6 +397,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Tornadoes and straight-line wind tear at ridges, edges, and anything loose.",
       "Summer heat and humidity age shingles faster when attic ventilation is poor.",
     ],
+    localDetail:
+      "Missouri sits in the middle of storm country, and the roof takes the first hit. Hail bruises shingles without any leak showing right away — the damage shows up months later as a soft spot. Tornadoes and straight-line wind tear at ridges and edges and anything loose. Summer heat and humidity finish the job, ageing shingles faster when the attic can't breathe. After a storm, the inspection matters more than waiting for water inside.",
     cities: ["Kansas City", "St. Louis", "Springfield", "Columbia"],
     imageSubject: "St Louis skyline Gateway Arch",
     photoCredit: "Jose Cruz",
@@ -377,6 +417,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Heavy snow load strains older roofs — sagging or new cracks are warning signs.",
       "Spring thaw exposes the winter's damage; check valleys and flashing first.",
     ],
+    localDetail:
+      "Wisconsin winters are long, and the roof carries the load for months — snow piles up, ice dams form at the eaves, and freeze-thaw works every seam a little looser each year. Insulation and ventilation fix the cause of an ice dam; new shingles alone don't. Older roofs should be watched for sagging under the weight. When the spring thaw comes, the winter's damage shows up first in the valleys and at the flashing — that's where to look.",
     cities: ["Milwaukee", "Madison", "Green Bay", "Kenosha"],
     imageSubject: "Milwaukee skyline winter",
     photoCredit: "Quang Vuong",
@@ -395,6 +437,8 @@ export const STATE_PAGES: StatePageData[] = [
       "High UV at altitude dries and cracks shingles early.",
       "Spring snow is heavy and wet — weight and ice dams matter on low-slope roofs.",
     ],
+    localDetail:
+      "The Front Range is famous for hail, and one bad storm can bruise every shingle on a roof without leaving a mark you can see from the ground. Impact-resistant shingles were practically built for this market. Add high-altitude sun that dries and cracks shingles early, and heavy wet spring snow that loads up low-slope roofs, and a Colorado roof ages faster than the warranty suggests. After hail, get it looked at promptly — the damage only gets more expensive with time.",
     cities: ["Denver", "Colorado Springs", "Aurora", "Fort Collins"],
     imageSubject: "Denver skyline mountains",
     photoCredit: "Andrew Patrick Photo",
@@ -413,6 +457,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Snow load is heavy; older roofs should be checked for sagging.",
       "Summer storms bring hail too, so the roof gets no real off-season.",
     ],
+    localDetail:
+      "Minnesota winters are the real test — months of snow, deep cold, and ice dams that back water under the shingles for weeks. A roof that survives here needs insulation, ventilation, and proper ice-and-water shield, all three, and an autumn inspection is the time to find out if yours has them. The roof gets no real off-season either: summer storms bring hail too. Older roofs should be checked for sagging under the snow load before winter, not after.",
     cities: ["Minneapolis", "St. Paul", "Rochester", "Duluth"],
     imageSubject: "Minneapolis skyline winter snow",
     photoCredit: "Andrew Patrick Photo",
@@ -431,6 +477,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Humidity and tree cover grow moss and algae that hold moisture on the roof.",
       "Inland hail and summer thunderstorms are the other regular threat.",
     ],
+    localDetail:
+      "On the coast, hurricane season sets the calendar — wind-rated roofing and a sealed deck are what keep a storm outside, and salt air wears the flashing in between storms. Inland, Columbia and Greenville get heavy summer thunderstorms and hail. Humidity never really lets up anywhere in the state, and moss grows thick on shaded, tree-covered roofs, holding moisture against the shingles. An inspection before hurricane season beats a repair during it.",
     cities: ["Charleston", "Columbia", "Greenville", "Myrtle Beach"],
     imageSubject: "Charleston houses rooftops",
     photoCredit: "Connor Scott McManus",
@@ -449,6 +497,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Tornadoes and severe thunderstorms are regular inland — check the roof after each one.",
       "Heat and humidity shorten shingle life, especially with poor attic ventilation.",
     ],
+    localDetail:
+      "Alabama weather hits roofs from every side — Gulf hurricanes on the coast, tornadoes and severe thunderstorms inland, humidity everywhere. Shingles age fast in the heat, and storm damage often hides under a roof that looks fine from the street. Wind ratings matter on the coast; inland, it's the check after every big storm that matters. A roof that took a hit in spring can look perfectly normal until the first heavy rain of summer finds the weak spot.",
     cities: ["Birmingham", "Huntsville", "Montgomery", "Mobile"],
     imageSubject: "Birmingham Alabama skyline",
     photoCredit: "K",
@@ -467,6 +517,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Humidity and standing water grow moss and rot flashing fast.",
       "Flat and low-slope roofs are common and need drainage that actually works.",
     ],
+    localDetail:
+      "Louisiana roofs live in hurricane country, and the standard here is higher because it has to be — wind-rated shingles, sealed decks, flashing that can take driving rain. Humidity finishes what the storms start: moss, rot, and rusted flashing, and standing water on a flat or low-slope roof only speeds it up. After a storm, the most expensive mistake is waiting — document the damage early, then get the roof properly inspected.",
     cities: ["New Orleans", "Baton Rouge", "Shreveport", "Lafayette"],
     imageSubject: "New Orleans houses roofs",
     photoCredit: "K",
@@ -485,6 +537,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Freeze-thaw in winter opens seams, especially on older roofs.",
       "Humidity grows algae streaks that age shingles if left alone.",
     ],
+    localDetail:
+      "Kentucky roofs get it all — spring hail, summer thunderstorms, winter snow and ice — and the hills don't help, with wind funnelling through valleys and lifting anything loose. Most roofs here don't fail all at once; they wear out at the valleys and flashing first, and freeze-thaw opens the seams a little more every winter. Humidity grows algae streaks on shaded slopes, which ages shingles if it's left alone. An inspection finds all of that while it's still a small job.",
     cities: ["Louisville", "Lexington", "Bowling Green", "Owensboro"],
     imageSubject: "Louisville skyline",
     photoCredit: "Matt Ashworth",
@@ -503,6 +557,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Constant rain finds bad flashing quickly, especially around skylights.",
       "Eastern Oregon gets sun, wind, and snow instead — different wear, same need for inspection.",
     ],
+    localDetail:
+      "West of the Cascades it's rain and moss — months of steady rain, and a roof that grows a green carpet if nobody treats it. Moss lifts shingles and traps moisture against the deck, and washing it off without treating it just buys a few months. Constant rain finds bad flashing fast, especially around skylights. East of the mountains it's a different roof entirely: sun, wind, and snow. Same state, two different wear patterns — and the inspection has to know which one it's looking at.",
     cities: ["Portland", "Salem", "Eugene", "Bend"],
     imageSubject: "Portland Oregon skyline",
     photoCredit: "Brett Sayles",
@@ -521,6 +577,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Wind tears at ridges and edges first; those get checked first.",
       "Hail damage is often covered by insurance, but only when it's documented promptly.",
     ],
+    localDetail:
+      "Oklahoma is tornado country, and even without a tornado, hail and straight-line wind do plenty — bruised shingles, torn ridges, lifted flashing. A lot of that damage is invisible from the ground, which is why a roof check after a severe storm matters more than waiting for a leak. Impact-resistant shingles are worth asking about here. And if the damage is covered, it's only covered when it's documented promptly — that part of the job matters as much as the repair.",
     cities: ["Oklahoma City", "Tulsa", "Norman", "Broken Arrow"],
     imageSubject: "Oklahoma City skyline",
     photoCredit: "An Vuong",
@@ -539,6 +597,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Snow and ice dams are the winter worry, especially on older homes.",
       "Coastal salt air shortens shingle and flashing life near the shore.",
     ],
+    localDetail:
+      "Connecticut roofs handle nor'easters, snow, and humid summers, and plenty of the houses are old enough to have seen several roofs already. Coastal wind wears the shoreline towns and salt air shortens the life of shingles and flashing near the shore; inland, it's snow load and ice dams on older homes. Either way, a roof past fifteen years deserves a proper look before winter sets in, not a repair in the middle of it.",
     cities: ["Bridgeport", "Hartford", "New Haven", "Stamford"],
     imageSubject: "Hartford Connecticut skyline",
     photoCredit: "Garrison Gao",
@@ -557,6 +617,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Mountain snow means weight and ice dams on northern roofs.",
       "Desert heat and wind lift loose shingles and drive dust under edges.",
     ],
+    localDetail:
+      "Utah is really two roofing climates: desert sun in the south around St. George, heavy mountain snow in the north. High-altitude UV dries shingles fast, and metal and tile hold up better than asphalt in that sun. Up north, snow means weight and ice dams, and big temperature swings work the seams all year. The right roof depends on which Utah the house sits in — and that's exactly what an inspection sorts out.",
     cities: ["Salt Lake City", "Provo", "Ogden", "St. George"],
     imageSubject: "Salt Lake City skyline mountains",
     photoCredit: "David Guerrero",
@@ -575,6 +637,8 @@ export const STATE_PAGES: StatePageData[] = [
       "Desert wind lifts loose shingles and drives dust into gaps.",
       "Flat roofs are common and need coatings that stand up to constant sun.",
     ],
+    localDetail:
+      "Nevada sun doesn't let up, and asphalt shingles pay for it — they bake, crack, and curl years early. Tile is everywhere here for a reason: it handles the heat far better, and so does metal. Desert wind lifts loose shingles and drives dust into every gap. Flat roofs are common, and they need coatings that can stand up to constant sun — a coating that blisters in July isn't a coating at all.",
     cities: ["Las Vegas", "Reno", "Henderson", "Sparks"],
     imageSubject: "Las Vegas skyline houses",
     photoCredit: "Yvon Douran",
