@@ -5,7 +5,7 @@ roofing contractor lead-generation business (rank-and-rent model). It builds
 trust with American homeowners, generates qualified roofing leads, and is
 ready for future LeadSmart call tracking, Local SEO, AEO, and GEO work.
 
-**Live preview:** not deployed yet — the user reviews the local preview first.
+**Live:** https://roofing-website-sooty.vercel.app (Vercel, nadeemstack15 account — deployed 6 Dec 2026, production). **GitHub:** https://github.com/nadeemstack15/peakguard-roofing (73 files, commit cfaeb35f).
 **Tech:** Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4.
 Standard build (NOT static export) so API routes can be added later for
 LeadSmart / form handling.
@@ -189,19 +189,21 @@ All photos are free Pexels-licence images, downloaded and served locally from
 is presented as a PeakGuard project or customer home. No AI-generated photos
 of people.
 
-## Deploy (Vercel — when the user approves the preview)
+## Deploy (Vercel — DONE 6 Dec 2026)
+
+**Live:** https://roofing-website-sooty.vercel.app (production alias; deployment URL https://roofing-website-aqum2hamg-nadeemstack15.vercel.app). **GitHub repo:** https://github.com/nadeemstack15/peakguard-roofing (73 files, commit cfaeb35f, verified live 200 on homepage, service page, estimate page and sitemap; no Vercel Authentication wall).
+
+**How it was deployed:** Vercel CLI was logged in as nadeem-dev03, then switched with `npx vercel logout` and `npx vercel login` as nadeemstack15@gmail.com (device auth, code confirmed by the user; CLI shows the account as `nadeemstack15-5413`). Project created as `nadeemstack15/roofing-website` (directory default name — rename to `peakguard-roofing` in the dashboard if the URL should say PeakGuard). Deployed with `npx vercel --prod --yes`; Vercel build passed in 51s (22 static pages).
 
 **Targets (confirmed 6 Dec 2026):**
 
-- **GitHub repo:** `github.com/nadeemstack15/peakguard-roofing` (proposed
-  name — confirm the final repo name with the user BEFORE creating it).
+- **GitHub repo:** `github.com/nadeemstack15/peakguard-roofing`.
   Account is **nadeemstack15**, NOT nadeem-dev03 or Nadeem-dev01.
-- **Vercel:** deploy under the **nadeemstack15** Vercel account (tied to
+- **Vercel:** deployed under the **nadeemstack15** Vercel account (tied to
   `nadeemstack15@gmail.com`), NOT nadeem-dev03's Vercel.
 
-**Login switch (do this at deploy time, not before):** the Vercel CLI on this
-machine is currently logged in as **nadeem-dev03**. Before deploying, switch
-accounts:
+**Login switch (already done at deploy time):** the Vercel CLI on this
+machine was logged in as **nadeem-dev03**. It was switched with:
 
 ```bash
 npx vercel logout
@@ -230,12 +232,12 @@ GA4/GTM/LeadSmart IDs are added.
       availability first; update `siteConfig.siteUrl` after purchase).
 - [ ] **Set GA4 / GTM IDs** in config (currently empty — no snippets emitted).
 - [ ] **LeadSmart account + webhook** — wire the form backend (see above).
-- [ ] **Create the GitHub repo** `nadeemstack15/peakguard-roofing` (proposed
-      name — confirm with the user first) under the **nadeemstack15** GitHub
-      account, then push this code.
-- [ ] **Deploy to Vercel under the nadeemstack15 account** (see "Deploy"
-      above for the CLI login switch) — not done; user reviews the local
-      preview first.
+- [x] **GitHub repo created + code pushed** `nadeemstack15/peakguard-roofing`
+      (6 Dec 2026, 73 files).
+- [x] **Deployed to Vercel under the nadeemstack15 account** (6 Dec 2026) —
+      https://roofing-website-sooty.vercel.app. Project name on Vercel is
+      `roofing-website` (directory default); rename to `peakguard-roofing`
+      in the dashboard if the URL should say PeakGuard.
 - [ ] **Add genuine service locations** to `siteConfig.serviceAreas` only
       when a real local partner covers them (never invent locations).
 - [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
