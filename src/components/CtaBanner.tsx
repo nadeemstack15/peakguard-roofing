@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { activePhoneDisplay, activePhoneHref } from "@/config/site";
 
 /** Navy CTA banner used at the bottom of inner pages and service pages. */
@@ -19,15 +18,9 @@ export function CtaBanner({
         </h2>
         <p className="max-w-2xl text-base leading-relaxed text-slate-300">{text}</p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link
-            href="/get-a-free-estimate"
-            className="rounded-full bg-orange px-7 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
-          >
-            Get a Free Roofing Estimate
-          </Link>
           <a
             href={phoneHref}
-            className="rounded-full border-2 border-white px-7 py-3.5 text-base font-bold text-white transition hover:bg-white hover:text-navy"
+            className="rounded-full bg-orange px-7 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
           >
             Call Now: {phoneDisplay}
           </a>
