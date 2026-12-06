@@ -55,8 +55,21 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const { ga4MeasurementId, gtmId } = siteConfig;
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable} ${anton.variable}`}>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${inter.variable} ${anton.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Theme boot script — runs before first paint so there is no flash
+            of the wrong theme. Saved choice in localStorage wins; otherwise
+            the visitor's system preference decides. The toggle in the header
+            writes the same `peakguard-theme` key. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('peakguard-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
