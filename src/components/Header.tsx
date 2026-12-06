@@ -138,16 +138,10 @@ export function Header() {
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a
               href={phoneHref}
-              className="flex items-center gap-2 rounded-full border-2 border-navy px-4 py-2 text-sm font-bold text-navy transition hover:bg-navy hover:text-white"
+              className="flex items-center gap-2 rounded-full bg-orange px-4 py-2 text-sm font-bold text-white shadow transition hover:bg-orange-dark"
             >
               <span aria-hidden="true">☎</span> {phoneDisplay}
             </a>
-            <Link
-              href="/get-a-free-estimate"
-              className="rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-orange-dark"
-            >
-              Get a Free Estimate
-            </Link>
           </div>
 
           {/* Mobile: theme toggle + menu button */}
@@ -205,12 +199,9 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-4 flex flex-col gap-2">
-              <a href={phoneHref} className="rounded-full border-2 border-navy px-4 py-2.5 text-center text-sm font-bold text-navy">
+              <a href={phoneHref} className="rounded-full bg-orange px-4 py-2.5 text-center text-sm font-bold text-white shadow transition hover:bg-orange-dark">
                 Call {phoneDisplay}
               </a>
-              <Link href="/get-a-free-estimate" className="rounded-full bg-orange px-4 py-2.5 text-center text-sm font-bold text-white" onClick={() => setMenuOpen(false)}>
-                Get a Free Estimate
-              </Link>
             </div>
           </div>
         )}
