@@ -7,7 +7,7 @@ import { SERVICES, getService, type Service } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Roofing Services | PeakGuard Roofing",
+  title: "Roofing Services",
   description:
     "Roof replacement, repair, installation, inspection, storm and hail damage repair, metal and asphalt shingle roofing, and more — from experienced local roofing professionals across the United States. Free estimates.",
   path: "/services",
