@@ -7,7 +7,7 @@ import { STATE_PAGES } from "@/data/states";
  * matches the live site. Previously a hand-edited public/sitemap.xml
  * that still pointed at peakguardroofing.com (a domain we do not own).
  * When a new state page is added to src/data/states.ts it appears here
- * automatically. /thank-you is intentionally excluded (noindex page).
+ * automatically.
  *
  * lastModified is a fixed date string (not `new Date()`) so the sitemap
  * prerenders as static content at build time instead of regenerating
@@ -22,7 +22,6 @@ const STATIC_PAGES: {
 }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/get-a-free-estimate", changeFrequency: "monthly", priority: 0.9 },
   { path: "/services/roof-replacement", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/roof-repair", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/roof-installation", changeFrequency: "monthly", priority: 0.8 },
