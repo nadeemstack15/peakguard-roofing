@@ -5,7 +5,7 @@ import { Faq } from "@/components/Faq";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Roofing FAQ | PeakGuard Roofing",
+  title: "Roofing FAQ",
   description:
     "Answers to common roofing questions: costs, repairs vs. replacement, inspections, storm damage, insurance, materials, and how PeakGuard Roofing's free estimates work.",
   path: "/faq",
