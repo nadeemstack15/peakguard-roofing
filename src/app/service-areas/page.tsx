@@ -5,7 +5,7 @@ import { STATE_PAGES } from "@/data/states";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Service Areas | PeakGuard Roofing",
+  title: "Service Areas",
   description:
     "PeakGuard Roofing is a nationwide roofing referral service. Learn how coverage works, why we list no fake office locations, and how to check whether a local roofing professional covers your ZIP code.",
   path: "/service-areas",
