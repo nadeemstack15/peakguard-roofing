@@ -1,10 +1,16 @@
 /**
  * PeakGuard Roofing — service catalogue (single source of truth).
  *
- * 12 services. 9 are routed as pages; 3 (wind damage, asphalt shingle,
- * emergency repair) are shown as full sections on the /services hub and can
- * be promoted to full routes by adding ONE route folder that renders
+ * 12 services. 10 are routed as pages; 2 (asphalt shingle, emergency
+ * repair) are shown as full sections on the /services hub and can be
+ * promoted to full routes by adding ONE route folder that renders
  * <ServicePage service={getService("slug")} /> — see README.md.
+ *
+ * 13 Dec 2026 keyword-plan changes: added Roof Leak Repair, Gutter
+ * Installation and Flat Roofing pages; Wind Damage merged into Storm
+ * Damage, Roof Installation merged into Roof Replacement, Residential
+ * Roofing folded into the homepage (old URLs 301-redirect — see
+ * next.config.ts).
  *
  * Content rules: every service has unique, non-duplicated copy. No invented
  * business credentials, reviews, ratings, licences, or guarantees anywhere.
@@ -21,8 +27,10 @@ export type Service = {
   heroImageAlt: string;
   /** Route path, or null for hub-only services. */
   route: string | null;
-  category: "Replacement & Installation" | "Repair" | "Storm & Damage" | "Materials" | "Property Type";
+  category: "Replacement & Installation" | "Repair" | "Storm & Damage" | "Materials" | "Property Type" | "Gutters & Exterior";
   intro: string[];
+  /** Optional keyword-focused content sections (H2 + paragraphs). */
+  sections?: { heading: string; paragraphs: string[] }[];
   benefits: { title: string; text: string }[];
   process: { title: string; text: string }[];
   faqs: ServiceFaq[];
@@ -42,6 +50,28 @@ export const SERVICES: Service[] = [
     intro: [
       "When repairs stop making sense — widespread leaks, curling or missing shingles across large areas, or a roof that has simply reached the end of its service life — a full roof replacement is the honest answer. PeakGuard Roofing connects you with experienced local roofing professionals who replace the entire roofing system, not just the visible shingles: underlayment, flashing, ventilation, and drip edge included.",
       "A replacement starts with a clear, written estimate that lists the materials, the scope of the tear-off, and what happens to the old roofing. There are no surprise line items after the work begins. Your local roofing team removes the old roof, checks the deck underneath, installs the new system to the manufacturer's specifications, and leaves the property clean.",
+    ],
+    sections: [
+      {
+        heading: "How much does a new roof cost?",
+        paragraphs: [
+          "Roof replacement cost is the first question most homeowners ask, and the honest answer is a range, not a single number. Angi's 2026 cost data puts the average roof replacement at $9,611, with most homeowners paying between $5,903 and $13,380. Your price depends on the size and pitch of the roof, the material you choose, and the condition of the deck underneath.",
+          "Material drives a large part of the cost to replace a roof. Architectural asphalt shingles typically run about $4 to $6 per square foot installed, while metal roofing runs about $5 to $16 per square foot and lasts far longer. A free roof replacement estimate gives you the real number for your home, itemized in writing — materials, tear-off, disposal, and labor listed separately so there are no surprises.",
+        ],
+      },
+      {
+        heading: "Roof installation for new builds and additions",
+        paragraphs: [
+          "A new roof installation — on a new build, an addition, or a garage — is the one time every layer of the roofing system is built from scratch: deck, underlayment, flashing, ventilation, and the finished roofing material, each installed in the correct order and to the manufacturer's specifications. Done right, it sets up decades of protection. Done poorly, it creates problems that are expensive to find and fix later.",
+          "The difference between installation and replacement is simple: installation has no old roof to remove, while replacement includes tear-off and deck repair. The installation work itself is the same, which is why both are covered on this page. For a new build, your roofer reviews the plans, confirms pitch and ventilation, and helps you match the material to the home's style, climate, and budget before any work begins.",
+        ],
+      },
+      {
+        heading: "Signs you need a roof replacement, not another repair",
+        paragraphs: [
+          "Age, spread, and frequency are the three signals. If leaks keep returning in different places, shingles are curling or losing granules across large areas, or the roof is near the end of its expected service life, replacement is usually the more honest — and often cheaper long-term — option than repeated repairs. A free inspection with photos shows you exactly where your roof stands, so the repair-or-replace decision is based on evidence, not a sales pitch.",
+        ],
+      },
     ],
     benefits: [
       { title: "A fresh start for the whole system", text: "Tear-off exposes the deck, so soft spots, rot, and bad flashing get fixed — not covered up." },
@@ -64,7 +94,7 @@ export const SERVICES: Service[] = [
       { question: "What happens to the old roofing material?", answer: "Your roofing team removes it, hauls it away, and disposes of it. Disposal is part of the written estimate — ask for it to be itemized if it is not." },
       { question: "What affects the cost of a roof replacement?", answer: "Roof size and pitch, the material you choose, whether the old roof is torn off or overlaid, the condition of the deck underneath, ventilation and flashing work, access to the roof, and local permit requirements. Because every roof is different, there is no single price — your written estimate lists each of these for your home, so you can see exactly what you are paying for." },
     ],
-    relatedSlugs: ["roof-installation", "asphalt-shingle-roofing", "metal-roofing", "roof-inspection"],
+    relatedSlugs: ["roof-leak-repair", "asphalt-shingle-roofing", "metal-roofing", "roof-inspection"],
   },
   {
     slug: "roof-repair",
@@ -98,41 +128,7 @@ export const SERVICES: Service[] = [
       { question: "Will the repair match my existing shingles?", answer: "Your roofer will match color and style as closely as possible. Exact matches are not always possible — shingles fade over time and manufacturers change product lines — and a good roofer will tell you that up front." },
       { question: "How long does a roof repair last?", answer: "A properly done repair on a roof with remaining service life should last for years. If the roof itself is at the end of its life, repairs become shorter-lived, and replacement is the more honest recommendation." },
     ],
-    relatedSlugs: ["roof-inspection", "storm-damage-roof-repair", "emergency-roof-repair", "roof-replacement"],
-  },
-  {
-    slug: "roof-installation",
-    name: "Roof Installation",
-    shortName: "Installation",
-    tagline: "New roofs for new builds and additions, installed to specification.",
-    heroImage: "/images/roof-installation.jpg",
-    heroImageAlt: "Roofer installing shingles on a new roof with a nail gun",
-    route: "/services/roof-installation",
-    category: "Replacement & Installation",
-    intro: [
-      "A new roof installation — for a new build, an addition, or a garage — is the one time every layer of the roofing system is built from scratch. Done right, it sets up decades of protection. Done poorly, it creates problems that are expensive to find and fix later.",
-      "PeakGuard Roofing connects you with local roofing professionals who install the full system in the correct order: deck, underlayment, flashing, ventilation, and the finished roofing material — each layer installed to the manufacturer's specifications so the system works as designed.",
-    ],
-    benefits: [
-      { title: "Built in the right order", text: "Every layer — deck, underlayment, flashing, ventilation, roofing — is installed in sequence, so nothing is skipped or trapped." },
-      { title: "Material matched to the home", text: "Pitch, climate, budget, and the look of the house all shape the right material choice. Your roofer explains the trade-offs." },
-      { title: "Ventilation from day one", text: "New installations are the best time to get attic ventilation right, which protects both the roof and the home below it." },
-      { title: "Clean, documented work", text: "You receive a clear scope, a schedule, and a final walkthrough — no open ends." },
-    ],
-    process: [
-      { title: "Plans & measurements", text: "Your roofer reviews the plans, measures the roof, and confirms pitch, material, and ventilation requirements." },
-      { title: "Written estimate", text: "Materials, labor, and schedule are listed in one written estimate before work begins." },
-      { title: "Deck & underlayment", text: "The deck is prepared, underlayment is installed, and flashing is set at every valley, wall, and penetration." },
-      { title: "Roofing & ventilation", text: "The roofing material is installed along with ridge caps and the ventilation system." },
-      { title: "Final inspection", text: "The finished roof is inspected with you, debris is cleared, and the site is left clean." },
-    ],
-    faqs: [
-      { question: "What is the difference between installation and replacement?", answer: "Installation is a new roof on a new structure (or an addition) — there is no old roof to remove. Replacement removes an existing roof first. The installation work itself is similar, but replacement includes tear-off and deck repair." },
-      { question: "How do I choose a roofing material for a new build?", answer: "Consider pitch, local climate, budget, weight, and appearance. Asphalt shingles are the most common choice; metal lasts longer and costs more; tile and slate suit specific styles and structures. Your roofer can walk you through honest pros and cons for your home." },
-      { question: "Does a new roof installation need a permit?", answer: "In many areas, yes — roofing work is often subject to local building codes and permits. Your local roofing professional can tell you what your municipality requires." },
-      { question: "How long does a new roof installation take?", answer: "It depends on the size and complexity of the roof and the material. A straightforward single-family roof typically takes a few days; larger or more complex roofs take longer. Your roofer will give you a schedule in the estimate." },
-    ],
-    relatedSlugs: ["roof-replacement", "asphalt-shingle-roofing", "metal-roofing", "residential-roofing"],
+    relatedSlugs: ["roof-leak-repair", "roof-inspection", "storm-damage-roof-repair", "roof-replacement"],
   },
   {
     slug: "roof-inspection",
@@ -180,6 +176,28 @@ export const SERVICES: Service[] = [
       "A storm can damage a roof in an hour and leave problems that take months to show up: lifted shingles that look fine from the ground, cracked flashing, and small punctures that let water in slowly. After a storm, the most important step is a proper inspection — not a quick patch on the most visible damage.",
       "PeakGuard Roofing connects you with local roofing professionals who inspect storm damage thoroughly, stabilize the roof to stop further water entry, and document what they find so you have a clear record. If the damage is extensive, they will explain honestly whether repair or replacement is the right path.",
     ],
+    sections: [
+      {
+        heading: "Wind damage roof repair: lifted and missing shingles",
+        paragraphs: [
+          "High winds do not have to tear a roof off to damage it. Wind lifts shingle edges, breaks the sealant bond, and creases shingles at the fold — damage that is easy to miss from the ground but lets water in for months afterward. Wind-blown shingles in the yard are the obvious sign; broken seals on shingles that stayed in place are the hidden one, and they are the reason a wind-damaged roof can look fine until the first heavy rain after the storm.",
+          "A proper wind damage inspection checks the seal on shingles across the whole roof, with attention to ridges, hips, and edges where wind hits hardest. A creased shingle will not reseal properly and is a leak waiting to happen, so it gets replaced, not patched over. In warm weather a lifted shingle can sometimes reseal on its own — your roofer can test whether the seal has recovered or the shingle needs replacing, and document the damage with photos for your insurance claim.",
+        ],
+      },
+      {
+        heading: "Storm damage and your insurance claim",
+        paragraphs: [
+          "Storm damage roof repair and insurance go together, but the order matters: stop the water first, document everything, then file the claim. Emergency tarping keeps rain out while the full damage is assessed. Photos of missing shingles, dents, and debris — plus the date of the storm — give you a clear record before anything is moved or repaired.",
+          "Coverage depends on your policy, the cause of the damage, and the age and condition of the roof. Deductibles for wind and hail can be a percentage of your home's insured value rather than a flat amount, so read that part of your policy before you file. Your roofer documents the damage in writing; your insurer decides the claim. No honest roofer can promise a coverage outcome, and you should be wary of anyone who does.",
+        ],
+      },
+      {
+        heading: "Repair or replacement after a storm?",
+        paragraphs: [
+          "Storm damage is often concentrated on one slope. When the rest of the roof is sound and has service life left, a targeted repair is the right scope. Replacement makes sense when damage is spread across the whole roof, when shingles are creased or bruised everywhere, or when the roof was already near the end of its life before the storm. A free storm damage inspection with a photo report shows you which case you are in — repair or replace, a straight answer either way.",
+        ],
+      },
+    ],
     benefits: [
       { title: "Stop further damage first", text: "Emergency tarping and temporary sealing keep water out while the full repair is planned." },
       { title: "A full damage assessment", text: "The whole roof is checked — not just the obvious damage — so hidden problems are not missed." },
@@ -198,7 +216,7 @@ export const SERVICES: Service[] = [
       { question: "Will my homeowner's insurance cover storm damage?", answer: "Storm damage is often covered, but coverage depends on your policy, the cause, and the age and condition of the roof. A documented inspection with photos gives you the record you need to talk to your insurer. Your roofer documents the damage; your insurer decides the claim." },
       { question: "Should I wait to see if leaks appear before calling?", answer: "No — waiting is how small storm damage becomes big water damage. A lifted shingle can let water in for months before a stain appears on your ceiling. An inspection right after the storm is the cheapest time to find the problem." },
     ],
-    relatedSlugs: ["hail-damage-roof-repair", "wind-damage-roof-repair", "emergency-roof-repair", "roof-inspection"],
+    relatedSlugs: ["hail-damage-roof-repair", "emergency-roof-repair", "roof-leak-repair", "roof-inspection"],
   },
   {
     slug: "hail-damage-roof-repair",
@@ -232,7 +250,7 @@ export const SERVICES: Service[] = [
       { question: "Will hail damage void my shingle warranty?", answer: "Hail damage is generally considered an act of nature rather than a manufacturing defect, so it is usually an insurance matter rather than a warranty matter. Your roofer can explain what applies to your roof." },
       { question: "How does a hail damage insurance claim work?", answer: "Document the damage first — photos of dents on gutters, vents, and shingles, and the date of the storm — then get a professional inspection so the damage is recorded in writing. Contact your insurer promptly and file the claim; an adjuster will visit to confirm the damage. Keep every document and photo. Your roofer documents the damage, but the insurer decides the claim and the payout — no roofer can promise a coverage outcome." },
     ],
-    relatedSlugs: ["storm-damage-roof-repair", "wind-damage-roof-repair", "roof-inspection", "roof-replacement"],
+    relatedSlugs: ["storm-damage-roof-repair", "roof-leak-repair", "roof-inspection", "roof-replacement"],
   },
   {
     slug: "metal-roofing",
@@ -267,40 +285,7 @@ export const SERVICES: Service[] = [
       { question: "Can a metal roof be installed over my existing shingles?", answer: "In some cases, yes, but it depends on local code, the condition of the existing roof, and the metal system. Your roofer will advise whether a tear-off is needed for your home." },
       { question: "How much does a metal roof cost compared to shingles?", answer: "Metal costs more up front than asphalt shingles, typically by a significant margin. Homeowners choose it for its long service life and low maintenance — the value is in the decades, not the first year." },
     ],
-    relatedSlugs: ["roof-replacement", "asphalt-shingle-roofing", "residential-roofing", "roof-installation"],
-  },
-  {
-    slug: "residential-roofing",
-    name: "Residential Roofing",
-    shortName: "Residential",
-    tagline: "Roofing for single-family homes, townhouses, and everything in between.",
-    heroImage: "/images/residential.jpg",
-    heroImageAlt: "Elegant suburban home with a shingled roof in sunlight",
-    route: "/residential-roofing",
-    category: "Property Type",
-    intro: [
-      "Your home's roof is the first line of defense for everything underneath it — your family, your belongings, and the structure itself. Residential roofing is about getting that protection right for the specific home: its pitch, its climate, its age, and the way you live in it.",
-      "PeakGuard Roofing connects homeowners with local roofing professionals who work on homes like yours every day. Whether it is a repair on a townhouse, a full replacement on a family home, or a new roof on a new build, the approach is the same: inspect first, explain plainly, and do the work properly.",
-    ],
-    benefits: [
-      { title: "Every home type covered", text: "Single-family homes, townhouses, duplexes, and multi-family properties — each with its own roofing needs." },
-      { title: "Materials for any style", text: "Architectural shingles, metal, tile, and slate — matched to the home's look and the local climate." },
-      { title: "Respect for your home", text: "Landscaping is protected, debris is cleared daily, and the site is left clean." },
-      { title: "Clear communication", text: "You know the schedule, the scope, and the price before work starts — and you are kept updated while it runs." },
-    ],
-    process: [
-      { title: "Free inspection & estimate", text: "A local roofer inspects your roof and gives you a written estimate with the recommended scope." },
-      { title: "Plan & materials", text: "You choose the material and color; your roofer confirms the schedule and any preparation needed." },
-      { title: "Work & daily cleanup", text: "The work is completed with daily cleanup and protection for your landscaping and property." },
-      { title: "Final walkthrough", text: "You inspect the finished roof together with your roofer before the job is signed off." },
-    ],
-    faqs: [
-      { question: "What roofing material is best for a typical home?", answer: "Architectural asphalt shingles are the most common choice — a good balance of cost, appearance, and service life. Metal suits homeowners who want longer service life and lower maintenance. The right answer depends on your home's pitch, your climate, and your budget." },
-      { question: "How long will my family be disrupted during a roof replacement?", answer: "Most residential replacements take one to three days. There will be noise during work hours, but you can usually stay in the home. Your roofer will explain the schedule and what to expect." },
-      { question: "Do you work on townhouses and multi-family homes?", answer: "Yes. Townhouses and multi-family properties have their own considerations — shared walls, HOA rules, access — and your local roofing professional will account for them in the estimate." },
-      { question: "What should I do to prepare my home before roofing work?", answer: "Move vehicles away from the house, cover items in the attic, and let your roofer know about fragile landscaping or outdoor items. Your roofer will walk you through the preparation list before the start date." },
-    ],
-    relatedSlugs: ["roof-replacement", "roof-repair", "asphalt-shingle-roofing", "metal-roofing"],
+    relatedSlugs: ["roof-replacement", "asphalt-shingle-roofing", "flat-roofing", "gutter-installation"],
   },
   {
     slug: "commercial-roofing",
@@ -333,40 +318,7 @@ export const SERVICES: Service[] = [
       { question: "How often should a commercial roof be inspected?", answer: "Twice a year is a good standard — spring and fall — plus after any major storm. Regular inspections are the cheapest way to avoid emergency repairs and premature replacement." },
       { question: "How long does a commercial roof replacement take?", answer: "It depends on the size of the roof, the system, and the weather. A small commercial roof may take a few days; a large one can take weeks. Your roofer will give you a phased schedule in the estimate." },
     ],
-    relatedSlugs: ["roof-repair", "roof-installation", "metal-roofing", "roof-inspection"],
-  },
-  {
-    slug: "wind-damage-roof-repair",
-    name: "Wind Damage Roof Repair",
-    shortName: "Wind Damage",
-    tagline: "Lifted, creased, and missing shingles after high winds — repaired right.",
-    heroImage: "/images/storm-damage.jpg",
-    heroImageAlt: "House exterior with roof damage after a storm",
-    route: null,
-    category: "Storm & Damage",
-    intro: [
-      "High winds do not have to tear a roof off to damage it. Wind lifts shingle edges, breaks the sealant bond, and creases shingles at the fold — damage that is easy to miss from the ground but lets water in for months afterward. A wind-damaged roof often looks fine until the first heavy rain after the storm.",
-      "PeakGuard Roofing connects you with local roofing professionals who inspect wind damage the right way: checking the seal on every shingle in the affected area, looking for creasing and nail pull-through, and testing whether the shingles will reseal or need replacing.",
-    ],
-    benefits: [
-      { title: "Seal failure found, not guessed", text: "Wind damage is checked shingle by shingle — lifted edges and broken seals are found by hand, not by eye from the ground." },
-      { title: "Creased shingles replaced", text: "A creased shingle will not reseal properly and is a leak waiting to happen. It gets replaced, not patched over." },
-      { title: "Full-roof check", text: "Wind hits ridges, hips, and edges hardest — the whole roof is checked, not just the slope facing the storm." },
-      { title: "Documentation for claims", text: "Photos and a written assessment record the damage for your insurance conversations." },
-    ],
-    process: [
-      { title: "Wind inspection", text: "Your roofer checks shingle seals, creasing, and flashing across the whole roof, with attention to ridges and edges." },
-      { title: "Repair plan", text: "You receive a written plan: which shingles must be replaced, which can reseal, and what it costs." },
-      { title: "Repair", text: "Damaged shingles are replaced and seals are restored, with matching materials where available." },
-      { title: "Verification", text: "The repaired areas are checked for proper sealing so the next wind does not lift them again." },
-    ],
-    faqs: [
-      { question: "How do I know if wind damaged my roof?", answer: "Look for missing shingles, shingles lying in the yard, and debris in the gutters. But wind also breaks shingle seals without removing the shingle — the damage is invisible from the ground. A professional inspection after any high-wind event is the reliable check." },
-      { question: "Can lifted shingles reseal themselves?", answer: "Sometimes, in warm weather, a lifted shingle can reseal on its own. But a creased shingle will not, and a seal that has been broken and re-exposed may fail again. Your roofer can test whether the seal has recovered or the shingle needs replacing." },
-      { question: "Is wind damage covered by homeowner's insurance?", answer: "Wind damage is often covered, depending on your policy and the condition of the roof. A documented inspection with photos gives you the record you need for your insurer, who decides the claim." },
-      { question: "Should I get an inspection after every windstorm?", answer: "After any storm with strong gusts — especially if you see debris or missing shingles — yes. A quick inspection is cheap; an undetected seal failure is not." },
-    ],
-    relatedSlugs: ["storm-damage-roof-repair", "hail-damage-roof-repair", "roof-inspection", "roof-repair"],
+    relatedSlugs: ["flat-roofing", "roof-repair", "metal-roofing", "roof-inspection"],
   },
   {
     slug: "asphalt-shingle-roofing",
@@ -399,7 +351,7 @@ export const SERVICES: Service[] = [
       { question: "Can shingles be installed in cold weather?", answer: "Yes, with care — shingles need warmth to seal properly, so cold-weather installation uses hand-sealing and extra attention. Your roofer will explain what the conditions require." },
       { question: "Do asphalt shingles work on low-slope roofs?", answer: "Shingles need a minimum pitch to shed water properly. Very low-slope roofs need a different system, such as modified bitumen or a membrane. Your roofer will tell you if your pitch suits shingles." },
     ],
-    relatedSlugs: ["roof-replacement", "roof-installation", "metal-roofing", "residential-roofing"],
+    relatedSlugs: ["roof-replacement", "metal-roofing", "roof-leak-repair", "gutter-installation"],
   },
   {
     slug: "emergency-roof-repair",
@@ -433,6 +385,201 @@ export const SERVICES: Service[] = [
       { question: "How quickly can an emergency roofer arrive?", answer: "It depends on the time of day, weather, and how many homes were affected. Your call is routed to a local roofing professional who will give you a realistic arrival window — and if the situation is dangerous, you will be directed to emergency services first." },
     ],
     relatedSlugs: ["storm-damage-roof-repair", "roof-repair", "roof-inspection", "roof-replacement"],
+  },
+  {
+    slug: "roof-leak-repair",
+    name: "Roof Leak Repair",
+    shortName: "Leak Repair",
+    tagline: "Stop the leak first, then fix the real entry point — not just the stain.",
+    heroImage: "/images/roof-repair.jpg",
+    heroImageAlt: "Roof leak repair on a shingle roof in the United States",
+    route: "/services/roof-leak-repair",
+    category: "Repair",
+    intro: [
+      "A ceiling stain that grows after every rain is stressful, and it is also a warning. Water that gets into a roof does not stay in one place — it soaks insulation, rots decking, and feeds mold while the stain on your ceiling slowly spreads. Roof leak repair done early is a small job. The same leak left for a season can become a structural repair.",
+      "PeakGuard Roofing connects you with local roofing professionals who find the real entry point before they quote anything. That matters, because the place where water shows up inside is rarely the place where it gets in. A good leak repair fixes the cause — the failed flashing, the cracked pipe boot, the lifted shingle — and checks the area around it so the leak does not come back with the next storm.",
+    ],
+    sections: [
+      {
+        heading: "How much does roof leak repair cost?",
+        paragraphs: [
+          "Roof leak repair cost depends on where the water is getting in and how much material has to come off to reach it. HomeAdvisor's cost data puts general roof repair between $395 and $1,970, with an average around $1,176. A simple pipe boot or a few shingles sits at the low end. A valley or chimney flashing rebuild sits higher, because more of the roof has to be opened up and rebuilt in the correct order.",
+          "The only honest price is one based on your roof. That is why leak repair starts with a free inspection: your roofer traces the water to its entry point, shows you photos of what failed, and gives you a written, itemized estimate before any work starts. No pressure, no obligation — and no surprise line items after the repair begins.",
+        ],
+      },
+      {
+        heading: "Ceiling leak from the roof: where the water really gets in",
+        paragraphs: [
+          "Most roof leaks start at a detail, not in the middle of a shingle field. The common entry points are chimney flashing, vent pipe boots, skylight flashing, valleys where two roof slopes meet, and shingles lifted or creased by wind. Water then runs down the deck or along a rafter, sometimes several feet, before it drips onto your ceiling. That is why a ceiling leak from the roof can appear far from the actual hole.",
+          "Roof leak detection means checking all of it: the roof surface, the flashing details, and the attic above the stain, where water trails and daylight tell the true story. Attic leak repair and skylight leak repair are part of the same job — the entry point is sealed or rebuilt, and any wet insulation or damaged decking found along the way is flagged in writing so you can decide how to handle it.",
+        ],
+      },
+      {
+        heading: "How to fix a roof leak so it stays fixed",
+        paragraphs: [
+          "A patch of roofing cement smeared over a leak is not a repair. It cracks, it traps water, and it hides the real problem until the damage underneath is worse. A lasting fix replaces the failed part: new flashing where flashing failed, a new boot where the boot cracked, new shingles where shingles lifted or tore — each layer put back in the order the roof was designed for, so water sheds over the repair instead of into it.",
+          "Your roofer should also check the surrounding area while the roof is open. Flashing that failed in one place is often close to failing nearby, and a small repair now is big savings later. When the work is done, the repaired area is checked for proper sealing and drainage, and you get a clear summary of what was found and what was fixed — documented, with photos you keep.",
+        ],
+      },
+      {
+        heading: "Leaking roof repair near you — when to call now",
+        paragraphs: [
+          "Call right away if water is actively dripping, if the ceiling is sagging or bulging, or if the stain grows with every rain. Contain the water with buckets, move valuables and electronics away, and do not climb onto a wet roof yourself. If the leak is active and heavy, emergency tarping can stop the water first while the permanent repair is planned.",
+          "If the stain is old and dry, you have more time — but not unlimited time. A slow leak is still wetting the deck every time it rains. A free inspection tells you whether you need a repair this week or can plan it calmly, and whether the roof as a whole still has enough life to make repair the right call. Repair or replace — you get a straight answer either way.",
+        ],
+      },
+    ],
+    benefits: [
+      { title: "Find the real entry point", text: "Leaks are traced from the ceiling stain back to where water actually gets in — flashing, boots, valleys, or lifted shingles." },
+      { title: "Stop the leak first", text: "Active leaks are stabilized fast, with emergency tarping when the weather will not wait." },
+      { title: "Fixed at the cause", text: "Failed parts are replaced, not smeared over — so the repair holds through the next storm season." },
+      { title: "Written, itemized estimate", text: "You see the scope and the price in writing before work starts. No surprises after." },
+      { title: "Surrounding area checked", text: "Nearby flashing and shingles are inspected while the roof is open, so the next leak is caught early." },
+    ],
+    process: [
+      { title: "Leak inspection", text: "Your roofer checks the roof surface, flashing details, and the attic above the stain to trace the water to its entry point." },
+      { title: "Photo report & estimate", text: "You see photos of what failed and get a written, itemized estimate for the repair." },
+      { title: "Repair", text: "The failed flashing, boot, or shingles are replaced in the correct order, and the surrounding area is checked." },
+      { title: "Seal & drainage check", text: "The repaired area is verified for proper sealing and water shedding before the job is signed off." },
+    ],
+    faqs: [
+      { question: "How much does roof leak repair cost?", answer: "It depends on the entry point and how much material must be replaced. HomeAdvisor puts general roof repair at $395 to $1,970, averaging about $1,176. A free inspection and written estimate is the only honest way to price your specific leak." },
+      { question: "Why is my ceiling leaking when the roof looks fine?", answer: "Because water travels. It gets in at a flashing detail or a lifted shingle, runs down the deck or a rafter, and drips through the ceiling feet away from the hole. The roof can look normal from the ground while a small detail failure lets water in every rain." },
+      { question: "Can a roof leak be repaired in the rain?", answer: "Emergency tarping can stop active water entry in wet weather, but permanent repairs need a dry surface to seal properly. Your roofer will stabilize the roof first and return to finish the repair when conditions allow." },
+      { question: "Will one leak repair fix the problem for good?", answer: "A repair at the real entry point, on a roof with service life left, should hold for years. If leaks keep appearing in new places, the roof itself may be near the end of its life, and replacement becomes the honest recommendation." },
+      { question: "Should I wait and watch a small stain?", answer: "A small stain means water is already inside the roof system, wetting insulation and decking. Watching it rarely makes it cheaper. A free inspection tells you how urgent it is and what the fix involves." },
+    ],
+    relatedSlugs: ["roof-repair", "roof-inspection", "storm-damage-roof-repair", "emergency-roof-repair"],
+  },
+  {
+    slug: "gutter-installation",
+    name: "Gutter Installation",
+    shortName: "Gutters",
+    tagline: "Seamless gutters that move water away from your roof, walls, and foundation.",
+    heroImage: "/images/residential.jpg",
+    heroImageAlt: "Seamless gutter installation on a suburban home in the United States",
+    route: "/services/gutter-installation",
+    category: "Gutters & Exterior",
+    intro: [
+      "Gutters do quiet, essential work. Every rainstorm sends hundreds of gallons of water off your roof, and the gutter system decides where that water goes — safely away from the house, or straight down the walls and into the foundation. Old, sagging, or undersized gutters are behind a long list of expensive problems: rotted fascia, stained siding, flooded basements, and washed-out landscaping.",
+      "PeakGuard Roofing connects you with local professionals who install seamless gutter systems sized for your roof and your rainfall. Seamless gutters are formed on site from a single piece of material, so there are no joints along the run to leak, sag, or pull apart — just clean lines, correct slope, and downspouts placed where the water needs to go.",
+    ],
+    sections: [
+      {
+        heading: "How much does seamless gutter installation cost?",
+        paragraphs: [
+          "Seamless gutters cost less than most homeowners expect. HomeAdvisor's data puts seamless gutter installation between $658 and $1,798 for a typical home, depending on the size of the house, the material, and how many downspouts the roof needs. Aluminum is the most common choice — it does not rust, it takes color well, and it keeps the price reasonable. Copper and steel cost more and suit specific home styles.",
+          "Gutter guards are the common add-on. HomeAdvisor puts gutter guard installation at roughly $7 to $10 per linear foot. Guards keep leaves and debris out so the system keeps flowing between cleanings — worth it most on homes under heavy tree cover. Your written estimate lists gutters, downspouts, and guards separately, so you can see exactly what each part costs and decide with clear numbers.",
+        ],
+      },
+      {
+        heading: "Gutter replacement: signs your system is done",
+        paragraphs: [
+          "Gutters tell you when they are finished. Rust spots and holes, seams that drip in every rain, sections that sag or pull away from the fascia, and water marks on the siding below the roofline all mean the system is no longer moving water where it should. Peeling paint on the fascia board and mildew near the foundation are later warnings — the water has been going to the wrong place for a while.",
+          "Gutter repair makes sense for a single loose section or one leaking joint on an otherwise sound system. When the whole run is sagging, rusted, or undersized for the roof, gutter replacement is the better spend: one visit, one system, correct slope throughout, and downspouts sized and placed for the actual roof area. A free inspection shows you which case you are in, with photos.",
+        ],
+      },
+      {
+        heading: "Downspout installation and drainage done right",
+        paragraphs: [
+          "Gutters only collect the water — downspouts decide where it ends up. Too few downspouts, or downspouts that dump water beside the foundation, undo everything the gutters did. Proper downspout installation means enough outlets for the roof size, elbows and extensions that carry water several feet from the house, and splash blocks or drainage connections where the yard needs them.",
+          "This is the part of the job that protects your foundation and basement. Water pooled against a foundation finds its way in through cracks and joints, and it does so quietly, storm after storm. Getting drainage right during gutter installation is far cheaper than waterproofing a basement later — and it keeps mulch, flower beds, and walkways from washing out every time it rains hard.",
+        ],
+      },
+      {
+        heading: "Gutters and your roof: one system, planned together",
+        paragraphs: [
+          "Gutters and roofing work as one system. The drip edge at the roof's edge should shed water into the gutter, not behind it. Gutters hung too high can trap water against the shingles; hung too low or with the wrong slope, they overflow in heavy rain. When gutters are installed with the roof in mind — correct height, correct slope, fascia checked and sound — both last longer.",
+          "If you are already planning a roof replacement or repair, that is the ideal time to handle gutters too: one crew, one setup, and the roof edge details finished properly. If the roof is fine and only the gutters are failing, a standalone gutter installation is a one-day job for most homes. Either way, you get a free inspection, a photo report, and an itemized price in writing before you decide — no pressure, no obligation.",
+        ],
+      },
+    ],
+    benefits: [
+      { title: "Seamless, formed on site", text: "No joints along the run means no seam leaks and a clean, straight line along the roof edge." },
+      { title: "Sized for your roof", text: "Gutter and downspout capacity matched to your roof area and local rainfall, not a one-size guess." },
+      { title: "Protects the foundation", text: "Downspouts carry water away from the house, where it cannot pool against the foundation." },
+      { title: "Fascia checked first", text: "The board the gutters hang from is inspected, so new gutters are not mounted on rotted wood." },
+      { title: "Itemized written estimate", text: "Gutters, downspouts, and guards priced separately in writing — clear numbers, no surprises." },
+    ],
+    process: [
+      { title: "Inspection & measurement", text: "Your installer measures the roofline, checks the fascia, and plans downspout placement for proper drainage." },
+      { title: "Written estimate", text: "You receive an itemized estimate for gutters, downspouts, and any guards — before work starts." },
+      { title: "Installation", text: "Seamless gutters are formed on site, hung at the correct slope, and downspouts are fitted and extended away from the foundation." },
+      { title: "Water check & cleanup", text: "The system is checked for flow and drainage, old material is hauled away, and the yard is left clean." },
+    ],
+    faqs: [
+      { question: "How much does gutter installation cost?", answer: "HomeAdvisor puts seamless gutter installation at $658 to $1,798 for a typical home, depending on size, material, and downspout count. Gutter guards add roughly $7 to $10 per linear foot. A written estimate gives you the exact number for your home." },
+      { question: "Are seamless gutters worth it over sectional gutters?", answer: "For most homes, yes. Sectional gutters have a joint every ten feet, and every joint is a future leak. Seamless gutters are formed in one piece on site, so they leak less, sag less, and look cleaner — for a modest difference in price." },
+      { question: "Do I need gutter guards?", answer: "It depends on your trees. Homes under heavy leaf cover benefit most — guards keep the system flowing and cut cleaning to a minimum. On a home with few trees nearby, regular cleaning may be enough. Your installer will give you a straight answer for your situation." },
+      { question: "How long does gutter installation take?", answer: "Most homes are done in a single day. The gutters are formed on site, so there is no waiting on factory lengths, and old gutters are removed and hauled away as part of the job." },
+      { question: "Can gutters be replaced without replacing the roof?", answer: "Yes. Gutter installation is independent of the roof itself, as long as the fascia board is sound. If the fascia is rotted, it is repaired first so the new system hangs securely." },
+    ],
+    relatedSlugs: ["roof-replacement", "roof-repair", "roof-inspection", "roof-leak-repair"],
+  },
+  {
+    slug: "flat-roofing",
+    name: "Flat Roofing",
+    shortName: "Flat Roofing",
+    tagline: "Flat roof repair and replacement for homes, additions, and commercial buildings.",
+    heroImage: "/images/commercial.jpg",
+    heroImageAlt: "Flat roofing installation on a low-slope building roof in the United States",
+    route: "/services/flat-roofing",
+    category: "Materials",
+    intro: [
+      "Flat roofs are not truly flat — they are low-slope systems designed to move water slowly and surely to drains and scuppers. When they work, they are durable, economical, and easy to maintain. When they fail, they fail in a specific way: ponding water, seam leaks, and blisters that let moisture into the insulation below, often for a long time before anyone notices inside.",
+      "PeakGuard Roofing connects you with local roofing professionals experienced in flat and low-slope systems — TPO, EPDM, modified bitumen, and roof coatings — for homes with flat sections, additions, garages, and commercial buildings. The right system depends on the building, the climate, and the budget, and the honest differences between them are explained plainly before you spend anything.",
+    ],
+    sections: [
+      {
+        heading: "Flat roof repair: ponding water, seams, and leaks",
+        paragraphs: [
+          "Flat roof repair starts with drainage. Water that ponds on a flat roof for more than a couple of days after rain is a warning sign — it adds weight, breaks down seams and coatings, and finds every pinhole in the membrane. Blocked drains and scuppers are the simplest cause and the cheapest fix. Low spots in the deck are the harder one, and they need tapered insulation or a corrected slope, not just another patch.",
+          "Seams are the other common failure. On membrane roofs, the seams are the system: a seam that was not welded or sealed correctly will open slowly and leak in a way that is hard to trace, because water travels under the membrane before it shows inside. A proper flat roof inspection checks seams, flashing at walls and curbs, drains, and the surface for blisters and cracks — then documents what was found with photos so the repair scope is based on evidence.",
+        ],
+      },
+      {
+        heading: "TPO, EPDM, and modified bitumen: choosing a flat roof system",
+        paragraphs: [
+          "TPO roofing is the most common modern choice for flat and low-slope roofs. The membrane is heat-welded at the seams, which makes a strong, watertight joint, and its light color reflects heat in sunny climates. Installed TPO typically runs about $5.50 to $8.50 per square foot, depending on thickness, insulation, and how the membrane is attached.",
+          "EPDM is a rubber membrane known for durability and flexibility in cold climates. Modified bitumen is an asphalt-based system, often installed in layers, that suits many existing roofs and smaller flat sections on homes. Roof coatings are a different option again: applied over a sound existing roof, a coating can extend its life and improve reflectivity for far less than a full replacement — but only if the roof underneath is dry and structurally sound. Your roofer explains which system fits your building and why, with cost ranges up front.",
+        ],
+      },
+      {
+        heading: "How much does flat roof replacement cost?",
+        paragraphs: [
+          "Flat roof replacement cost is driven by size, insulation, and what has to come off first. A recover — a new membrane over the existing roof — costs less than a full tear-off, but it is only honest if the existing roof and insulation are dry. Wet insulation trapped under a new membrane keeps rotting the deck, so a moisture check comes before any recover recommendation.",
+          "Because every flat roof is different, the reliable number comes from an inspection and a written, itemized estimate: membrane, insulation, flashing, drains, and disposal listed separately. That lets you compare quotes fairly and see exactly what you are paying for. Financing options can be discussed at the same time, so the decision is based on clear numbers rather than a guess.",
+        ],
+      },
+      {
+        heading: "Flat roofs on homes and commercial buildings",
+        paragraphs: [
+          "Flat sections show up on homes more often than people think: additions, garages, porches, and modern-style houses. Shingles cannot go on a low slope — they need pitch to shed water — so these sections need a membrane system, tied into the sloped roof above it with correct flashing. Done right, the flat section stops being the weak point of the house.",
+          "On commercial buildings, flat roofing is the standard, and the priorities shift to drainage over thousands of square feet, foot traffic from HVAC crews, and work planned around business operations. Either way, the rules are the same: drainage first, seams done properly, flashing at every wall and penetration, and a maintenance inspection once or twice a year to catch small issues before they become leaks. A free inspection and photo report is the right first step.",
+        ],
+      },
+    ],
+    benefits: [
+      { title: "Drainage checked first", text: "Ponding water, blocked drains, and low spots are found and fixed — the root cause of most flat roof failures." },
+      { title: "The right membrane for the building", text: "TPO, EPDM, modified bitumen, or coating — chosen for your climate, building, and budget, with honest trade-offs." },
+      { title: "Seams done properly", text: "Welded or sealed seams are the heart of a flat roof. They are installed and checked to specification." },
+      { title: "Recover only when honest", text: "A new membrane over the old roof is offered only when the existing roof is dry and sound — never over trapped moisture." },
+      { title: "Itemized written estimate", text: "Membrane, insulation, flashing, and disposal priced separately in writing. No surprises." },
+    ],
+    process: [
+      { title: "Flat roof inspection", text: "Your roofer checks drainage, seams, flashing, drains, and the surface for blisters, cracks, and ponding." },
+      { title: "System & estimate", text: "You receive a written scope with the recommended system, materials, schedule, and itemized price." },
+      { title: "Repair or installation", text: "The membrane, insulation, and flashing are installed in the correct order, with seams welded or sealed to specification." },
+      { title: "Drainage check & walkthrough", text: "Drains and scuppers are verified clear and flowing, and the finished roof is walked with you." },
+    ],
+    faqs: [
+      { question: "How long does a flat roof last?", answer: "It depends on the system, installation quality, and maintenance. A well-installed TPO or EPDM roof commonly serves for two decades or more. Ponding water and neglected seams are what shorten that life, which is why drainage and regular inspection matter so much." },
+      { question: "Can a flat roof be repaired instead of replaced?", answer: "Often, yes. Seam repairs, flashing fixes, drain corrections, and coatings can extend a sound flat roof's life for years. Replacement is the honest call when insulation is wet, the membrane is failing across the whole surface, or repairs keep chasing new leaks." },
+      { question: "What is ponding water and why does it matter?", answer: "Ponding is water that stands on a flat roof long after rain ends. It adds weight, breaks down seams and coatings, and accelerates membrane aging. It usually means blocked drains or low spots in the deck, and it should be corrected rather than ignored." },
+      { question: "TPO or EPDM — which is better?", answer: "Neither is universally better. TPO offers welded seams and heat reflectivity, which suits sunny climates. EPDM is a proven rubber membrane that stays flexible in the cold. The right choice depends on your building and climate, and your roofer will explain the trade-offs plainly." },
+      { question: "Can shingles go on a flat or low-slope roof?", answer: "No. Shingles need a minimum pitch to shed water. Low-slope sections need a membrane system such as TPO, EPDM, or modified bitumen, flashed correctly into the sloped roof above." },
+    ],
+    relatedSlugs: ["commercial-roofing", "roof-repair", "metal-roofing", "roof-inspection"],
   },
 ];
 
