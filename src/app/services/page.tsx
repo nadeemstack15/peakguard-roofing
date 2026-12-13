@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Roofing Services",
   description:
-    "Roof replacement, repair, installation, inspection, storm and hail damage repair, metal and asphalt shingle roofing, and more — from experienced local roofing professionals across the United States. Free estimates.",
+    "Roof replacement, repair, leak repair, inspection, storm and hail damage repair, metal, shingle and flat roofing, gutter installation, and more — from experienced local roofing professionals across the United States. Free estimates.",
   path: "/services",
 });
 
@@ -19,10 +19,10 @@ const CATEGORY_ORDER: Service["category"][] = [
   "Storm & Damage",
   "Materials",
   "Property Type",
+  "Gutters & Exterior",
 ];
 
 const HUB_ONLY_SLUGS = [
-  "wind-damage-roof-repair",
   "asphalt-shingle-roofing",
   "emergency-roof-repair",
 ] as const;
