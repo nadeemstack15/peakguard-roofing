@@ -103,6 +103,26 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
 
+      {/* Keyword content sections */}
+      {service.sections && service.sections.length > 0 && (
+        <section className="bg-white pb-14">
+          <div className="mx-auto max-w-3xl px-4">
+            {service.sections.map((sec) => (
+              <div key={sec.heading} className="mt-10 first:mt-0">
+                <h2 className="font-display text-2xl font-extrabold text-navy sm:text-3xl">
+                  {sec.heading}
+                </h2>
+                {sec.paragraphs.map((para) => (
+                  <p key={para.slice(0, 40)} className="mt-4 leading-relaxed text-slate-700">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Benefits */}
       <section className="bg-mist py-14">
         <div className="mx-auto max-w-7xl px-4">
