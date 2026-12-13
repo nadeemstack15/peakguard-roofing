@@ -14,17 +14,17 @@ export const metadata = pageMetadata({
   // title here would render with NO brand suffix at all.
   title: "Reliable Roofing Solutions for Your Home | PeakGuard Roofing",
   description:
-    "Roof replacement, repair, installation, inspection, and storm damage restoration from experienced local roofing professionals across the United States. Free, no-obligation estimates.",
+    "Roof replacement, repair, leak repair, inspection, storm damage, metal and flat roofing, and gutter installation from experienced local roofing professionals across the United States. Free, no-obligation estimates.",
   path: "/",
 });
 
 const FEATURED_SLUGS = [
   "roof-replacement",
   "roof-repair",
-  "roof-installation",
-  "roof-inspection",
+  "roof-leak-repair",
   "storm-damage-roof-repair",
   "metal-roofing",
+  "gutter-installation",
 ];
 
 const HOME_FAQS = [
@@ -301,6 +301,119 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* 6b. ROOFING SERVICES EXPLAINED — keyword content (13 Dec 2026 plan) */}
+      <section className="bg-white pb-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+            Residential Roofing, Explained Plainly
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">
+            A roofing company for replacement, repair, and storm damage
+          </h2>
+          <p className="mt-4 leading-relaxed text-slate-600">
+            PeakGuard Roofing connects homeowners across the United States
+            with experienced local roofing professionals — for single-family
+            homes, townhouses, and everything in between. Whether you are
+            searching for a roofing company near you for a full replacement
+            or a roofing contractor near you for a small repair, the process
+            is the same: a free roof inspection, a photo report you keep,
+            and a written, itemized estimate with no pressure and no
+            obligation. Your home&apos;s roof is the first line of defense
+            for everything underneath it, so the work is planned for your
+            specific home — its pitch, its climate, and its age.
+          </p>
+
+          <h3 className="mt-10 font-display text-2xl font-extrabold text-navy">
+            Roof replacement with a written, itemized estimate
+          </h3>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            Roof replacement cost is the question every homeowner asks
+            first. Angi&apos;s 2026 cost data puts the average roof
+            replacement at $9,611, with most homeowners paying between
+            $5,903 and $13,380 depending on size, pitch, and material. A
+            proper replacement is a whole system — tear-off and disposal
+            included, decking checked and not covered up, underlayment,
+            flashing, and ventilation done properly. New roof installation
+            for new builds and additions follows the same standard, layer
+            by layer, in the correct order.{" "}
+            <Link href="/services/roof-replacement" className="font-bold text-orange hover:text-orange-dark">
+              See roof replacement cost and details →
+            </Link>
+          </p>
+
+          <h3 className="mt-10 font-display text-2xl font-extrabold text-navy">
+            Roof repair and leak repair, fixed at the cause
+          </h3>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            Most roof problems start small: a few missing shingles, a slow
+            leak around a vent pipe, flashing pulling away from a chimney.
+            HomeAdvisor puts general roof repair between $395 and $1,970,
+            averaging about $1,176 — far less than the water damage a
+            leaking roof causes if it is ignored. Good repair work traces
+            the water to its real entry point and fixes the cause, not the
+            ceiling stain. A small repair now is big savings later.{" "}
+            <Link href="/services/roof-leak-repair" className="font-bold text-orange hover:text-orange-dark">
+              How roof leak repair works →
+            </Link>
+          </p>
+
+          <h3 className="mt-10 font-display text-2xl font-extrabold text-navy">
+            Storm, hail, and wind damage — documented for insurance
+          </h3>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            After a storm, the order matters: stop the water first with
+            emergency tarping, document the damage with photos, then talk
+            to your insurer. Hail bruises shingles in ways you cannot see
+            from the ground, and wind breaks shingle seals without removing
+            the shingle — both let water in quietly for months. A free
+            storm damage inspection checks the whole roof and gives you a
+            written record for your insurance claim, plus a straight answer
+            on repair versus replacement.{" "}
+            <Link href="/services/storm-damage-roof-repair" className="font-bold text-orange hover:text-orange-dark">
+              Storm damage roof repair →
+            </Link>
+          </p>
+
+          <h3 className="mt-10 font-display text-2xl font-extrabold text-navy">
+            Metal roofing and asphalt shingles, compared honestly
+          </h3>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            Architectural asphalt shingles are America&apos;s most common
+            roof — about $4 to $6 per square foot installed, with a service
+            life of roughly 20 to 30 years when installed and ventilated
+            properly. Metal roofing costs more up front, about $5 to $16
+            per square foot, and can last 30 years or far longer with very
+            little maintenance. Neither is right for every home. Your
+            roofer explains the honest math for your roof, your climate,
+            and your budget — including impact-resistant options in hail
+            country.{" "}
+            <Link href="/services/metal-roofing" className="font-bold text-orange hover:text-orange-dark">
+              Metal roofing details →
+            </Link>
+          </p>
+
+          <h3 className="mt-10 font-display text-2xl font-extrabold text-navy">
+            Gutters, flat roofing, and commercial roofs
+          </h3>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            A roof is only half the water system. Seamless gutters —
+            HomeAdvisor puts installation at $658 to $1,798 for a typical
+            home — carry rain away from your walls and foundation, and
+            downspouts finish the job. Flat and low-slope roofs need their
+            own systems: TPO, EPDM, or modified bitumen, with drainage
+            planned first so water never ponds. From a flat garage roof to
+            a commercial building, the same rule applies — the right system
+            for the building, installed to specification.{" "}
+            <Link href="/services/gutter-installation" className="font-bold text-orange hover:text-orange-dark">
+              Gutter installation →
+            </Link>{" "}
+            <Link href="/services/flat-roofing" className="font-bold text-orange hover:text-orange-dark">
+              Flat roofing →
+            </Link>
+          </p>
         </div>
       </section>
 
