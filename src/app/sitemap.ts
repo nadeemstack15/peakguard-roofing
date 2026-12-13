@@ -13,7 +13,7 @@ import { STATE_PAGES } from "@/data/states";
  * prerenders as static content at build time instead of regenerating
  * on every request.
  */
-const LAST_MODIFIED = "2026-12-06";
+const LAST_MODIFIED = "2026-12-13";
 
 const STATIC_PAGES: {
   path: string;
@@ -25,12 +25,13 @@ const STATIC_PAGES: {
   { path: "/get-a-free-estimate", changeFrequency: "monthly", priority: 0.9 },
   { path: "/services/roof-replacement", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/roof-repair", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/services/roof-installation", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/roof-leak-repair", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/gutter-installation", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/flat-roofing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/roof-inspection", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/storm-damage-roof-repair", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/hail-damage-roof-repair", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/metal-roofing", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/residential-roofing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/commercial-roofing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/service-areas", changeFrequency: "monthly", priority: 0.7 },
