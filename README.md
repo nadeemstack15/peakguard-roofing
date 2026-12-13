@@ -323,5 +323,24 @@ GA4/GTM/LeadSmart IDs are added.
       desktop + mobile; Light default, system preference on first visit,
       saved choice in `localStorage`; no flash on load; every page
       verified in both themes (desktop + mobile screenshots).
-- [ ] Optional: promote Wind Damage / Asphalt Shingle / Emergency Repair from
-      hub sections to full routes (one folder each — see above).
+- [ ] Optional: promote Asphalt Shingle / Emergency Repair from hub
+      sections to full routes (one folder each — see above).
+- [x] **Keyword-plan page changes** (13 Dec 2026, user-approved; domain
+      purchase deferred — canonicals stay on the Vercel URL). Plan:
+      `keyword-plan-2026-12-13.md`. Added three service pages with
+      ~1,000-word keyword-focused content (main keyword in headings,
+      secondary keywords in paragraphs, attributed Angi/HomeAdvisor cost
+      ranges only): `/services/roof-leak-repair`,
+      `/services/gutter-installation`, `/services/flat-roofing`.
+      Merges: Wind Damage is now a section inside Storm Damage;
+      Roof Installation is a section inside Roof Replacement (with an
+      attributed cost section); Residential Roofing folded into a new
+      homepage content section. Old URLs 301-redirect via
+      `next.config.ts` (`/services/roof-installation` →
+      `/services/roof-replacement`, `/services/wind-damage-roof-repair`
+      → `/services/storm-damage-roof-repair`, `/residential-roofing` →
+      `/`). Service data gained an optional `sections` field rendered by
+      `ServicePage`; nav, footer, hub, homepage featured services, and
+      sitemap updated (sitemap lastModified 2026-12-13). Phone remains
+      the (800) 555-0100 placeholder from `src/config/site.ts`; estimate
+      form still has no backend until LeadSmart codes are installed.
