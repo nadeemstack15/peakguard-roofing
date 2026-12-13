@@ -83,7 +83,7 @@ export function Header() {
             <li className="relative">
               <button
                 type="button"
-                className={`flex items-center gap-1 text-sm font-semibold ${pathname.startsWith("/services") || pathname === "/residential-roofing" || pathname === "/commercial-roofing" ? "text-orange" : "text-ink hover:text-orange"}`}
+                className={`flex items-center gap-1 text-sm font-semibold ${pathname.startsWith("/services") || pathname === "/commercial-roofing" ? "text-orange" : "text-ink hover:text-orange"}`}
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
