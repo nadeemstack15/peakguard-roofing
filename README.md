@@ -344,3 +344,5 @@ GA4/GTM/LeadSmart IDs are added.
       sitemap updated (sitemap lastModified 2026-12-13). Phone remains
       the (800) 555-0100 placeholder from `src/config/site.ts`; estimate
       form still has no backend until LeadSmart codes are installed.
+
+<!-- Deploy trigger check: 2026-12-14 -->
