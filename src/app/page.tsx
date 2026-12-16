@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EstimateForm } from "@/components/EstimateForm";
+import { LeadSmartButton } from "@/components/LeadSmartButton";
 import { Faq } from "@/components/Faq";
 import { ServiceCard } from "@/components/ServiceCard";
 import { activePhoneDisplay, activePhoneHref } from "@/config/site";
@@ -101,12 +102,7 @@ export default function HomePage() {
               <span className="text-3d-orange text-orange">Done Right.</span>
             </h1>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/get-a-free-estimate"
-                className="rounded-full bg-orange px-7 py-3.5 text-center text-base font-bold text-white shadow-lg transition hover:bg-orange-dark"
-              >
-                Get a Free Roofing Estimate
-              </Link>
+              <LeadSmartButton />
               <a
                 href={phoneHref}
                 className="rounded-full border-2 border-white px-7 py-3.5 text-center text-base font-bold text-white transition hover:bg-white hover:text-navy"

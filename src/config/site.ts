@@ -61,9 +61,14 @@ export const siteConfig = {
   gtmId: "",
 
   /**
-   * LeadSmart integration placeholders.
-   * No real LeadSmart credentials exist yet — fill these in when the
-   * LeadSmart account is provisioned. See README.md "LeadSmart integration".
+   * LeadSmart integration.
+   * The estimate FORM is live code (installed 16 Dec 2026 from the exact
+   * embed LeadSmart issued): category 15 (Roofing), funnel 3. The button
+   * href and embed script are built from these values in
+   * src/components/LeadSmartButton.tsx and src/app/layout.tsx — change
+   * them here only. The tracking number is still NOT set: the phone on
+   * the site remains the placeholder until LeadSmart issues a number.
+   * See README.md "LeadSmart integration".
    */
   leadSmart: {
     /** LeadSmart tracking number (replaces `phoneDisplay` when set). */
@@ -72,6 +77,14 @@ export const siteConfig = {
     campaignId: "",
     /** LeadSmart webhook / postback URL for form leads. */
     webhookUrl: "",
+    /** Form embed API key (from the LeadSmart-issued embed code). */
+    formApiKey: "77030701545247f5e77400a12de4d6965400710c",
+    /** Form embed affiliate source. */
+    formAffiliateSource: "muhammadnhrt1",
+    /** Form category: 15 = Roofing. */
+    formCategory: 15,
+    /** Form funnel. */
+    formFunnel: 3,
   },
 
   /**
@@ -128,4 +141,28 @@ export function activePhoneDisplay(): string {
 export function activePhoneHref(): string {
   const raw = siteConfig.leadSmart.trackingNumber || siteConfig.phoneDisplay;
   return `tel:+1${raw.replace(/\D/g, "").slice(-10)}`;
+}
+
+/**
+ * LeadSmart estimate-form button href — byte-for-byte the URL from the
+ * embed code LeadSmart issued (protocol-relative on purpose).
+ */
+export function leadSmartFormHref(): string {
+  const { formApiKey, formAffiliateSource, formCategory, formFunnel } =
+    siteConfig.leadSmart;
+  return `//leads.leadsmartinc.com/?api_key=${formApiKey}&affiliate_source=${formAffiliateSource}&category=${formCategory}&funnel=${formFunnel}&buttons=btn-success&step=1`;
+}
+
+/**
+ * LeadSmart embed script (the exact document.write snippet LeadSmart
+ * issued). It must run during initial HTML parsing in <head> — see
+ * src/app/layout.tsx. Do not load it async/deferred: document.write
+ * after parsing would wipe the page.
+ */
+export function leadSmartEmbedScript(): string {
+  const { formApiKey, formAffiliateSource } = siteConfig.leadSmart;
+  return (
+    `var po_host=(("https:"==document.location.protocol)?"https://":"http://");` +
+    `document.write(unescape("%3Cscript src='"+po_host+"leads.leadsmartinc.com/js/embed/embed.js?apikey=${formApiKey}&affiliate_source=${formAffiliateSource}&buttons=btn-success' type='text/javascript'%3E%3C/script%3E"));`
+  );
 }

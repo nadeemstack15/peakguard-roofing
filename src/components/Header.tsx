@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LeadSmartButton } from "./LeadSmartButton";
 import { Logo } from "./Logo";
 import { ThemeToggle, THEME_STORAGE_KEY, type Theme } from "./ThemeToggle";
 import { activePhoneDisplay, activePhoneHref, siteConfig } from "@/config/site";
@@ -138,10 +139,11 @@ export function Header() {
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a
               href={phoneHref}
-              className="flex items-center gap-2 rounded-full bg-orange px-4 py-2 text-sm font-bold text-white shadow transition hover:bg-orange-dark"
+              className="flex items-center gap-2 rounded-full border-2 border-navy px-4 py-2 text-sm font-bold text-navy transition hover:bg-navy hover:text-white"
             >
               <span aria-hidden="true">☎</span> {phoneDisplay}
             </a>
+            <LeadSmartButton className="px-4 py-2 text-sm shadow" />
           </div>
 
           {/* Mobile: theme toggle + menu button */}
@@ -199,7 +201,8 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-4 flex flex-col gap-2">
-              <a href={phoneHref} className="rounded-full bg-orange px-4 py-2.5 text-center text-sm font-bold text-white shadow transition hover:bg-orange-dark">
+              <LeadSmartButton className="px-4 py-2.5 text-sm shadow" />
+              <a href={phoneHref} className="rounded-full border-2 border-navy px-4 py-2.5 text-center text-sm font-bold text-navy transition hover:bg-navy hover:text-white">
                 Call {phoneDisplay}
               </a>
             </div>

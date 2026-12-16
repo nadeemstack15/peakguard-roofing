@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
-import { siteConfig } from "@/config/site";
+import { leadSmartEmbedScript, siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -73,6 +73,17 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
+        {/* LeadSmart estimate-form embed (category 15, Roofing) — the
+            exact snippet LeadSmart issued. It uses document.write, so it
+            MUST be a plain parser-blocking script in <head> on every
+            page; next/script with afterInteractive/lazyOnload would run
+            it after parsing and document.write would wipe the page. It
+            hooks into every `.polyares-quote-button` (header, hero,
+            estimate sections) and opens the form in place. */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{ __html: leadSmartEmbedScript() }}
         />
         {gtmId && (
           <Script

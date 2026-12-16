@@ -148,18 +148,25 @@ service) on the homepage inspection CTA.
   is wired yet; submissions currently validate client-side and show the
   thank-you page.
 
-## LeadSmart integration (when credentials exist)
+## LeadSmart integration
+
+**Form: INSTALLED 16 Dec 2026** (pending live — see the pending-items
+entry below; Vercel deploy block). LeadSmart issued the embed code:
+"Get a Free Estimate" button (category 15 Roofing, funnel 3, affiliate
+`muhammadnhrt1`) in the header + homepage hero via
+`src/components/LeadSmartButton.tsx`, embed script in the root layout
+`<head>` (`src/app/layout.tsx`, plain parser-blocking script because it
+uses `document.write`). Values in `siteConfig.leadSmart`
+(`formApiKey`, `formAffiliateSource`, `formCategory`, `formFunnel`).
+The old no-backend `EstimateForm` now renders the LeadSmart button
+block instead of collecting details it could not deliver.
 
 1. **Phone:** set the LeadSmart tracking number in `siteConfig.leadSmart.trackingNumber`
    (or replace `phoneDisplay`/`phoneHref` directly). Every `tel:` link and
    header/footer CTA uses the config value, so the whole site updates at once.
-2. **Form leads:** add an API route (e.g. `src/app/api/lead/route.ts`) that
-   receives the form payload (including the UTM + landing-page fields) and
-   POSTs it to the LeadSmart webhook URL in
-   `siteConfig.leadSmart.webhookUrl` with `campaignId`. Then point
-   `EstimateForm`'s submit handler at that route instead of redirecting
-   directly. No LeadSmart credentials are stored in this repo — add them as
-   environment variables when the account is provisioned.
+   Still pending — phone remains the (800) 555-0100 placeholder.
+2. **Form leads:** delivered by the LeadSmart embed form above; no
+   site-side API route/webhook is needed for it.
 3. **Analytics:** set `ga4MeasurementId` and/or `gtmId` in config. The
    snippets are emitted only when the IDs are set; the form's
    `lead_form_submit` dataLayer event then flows to GTM/GA4 as a conversion
@@ -344,5 +351,20 @@ GA4/GTM/LeadSmart IDs are added.
       sitemap updated (sitemap lastModified 2026-12-13). Phone remains
       the (800) 555-0100 placeholder from `src/config/site.ts`; estimate
       form still has no backend until LeadSmart codes are installed.
-
-<!-- Deploy trigger check: 2026-12-14 -->
+- [ ] **LeadSmart estimate form installed** (16 Dec 2026, user supplied
+      the exact embed code; **PENDING LIVE** — committed to `main`, but
+      Vercel has not been deploying commits since 13 Dec, so verify on
+      the live URL before treating the form as live). Category 15
+      (Roofing), funnel 3, affiliate `muhammadnhrt1`. "Get a Free
+      Estimate" button (`polyares-quote-button`, `src/components/
+      LeadSmartButton.tsx`) in the header (desktop + mobile menu) and
+      homepage hero; embed script in the root layout `<head>` as a
+      plain parser-blocking script (it uses `document.write` — never
+      load it async/deferred). The old hand-built `EstimateForm` (no
+      backend, thank-you redirect only) was replaced with the LeadSmart
+      button block on the homepage, `/get-a-free-estimate` and
+      `/contact`, so no page collects lead details it cannot deliver.
+      Form values live in `siteConfig.leadSmart` (`src/config/site.ts`).
+      Phone is still the (800) 555-0100 placeholder — LeadSmart has not
+      issued a tracking number yet. Test submission + lead arrival in
+      LeadSmart Reporting still to confirm once live.
